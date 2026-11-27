@@ -1,245 +1,378 @@
-# SIS3: database tuning report (DRAFT)
+# SIS3: database tuning report
 
-> **Status: skeleton.** Measured numbers are not in yet; every `TODO` cell
-> gets filled from `benchmarks/results/sis3-*`. Text marked **Expected** is a
-> hypothesis written before measuring. Keep it if the data agrees, rewrite it if
-> not. Never fill a cell by hand without a result file behind it.
+Service: the like/view counter from SIS2 (Go, PostgreSQL 17, Redis, REST and
+gRPC). SIS3 changes only the database side: indexes, one query, partitioning,
+connection pooling, server settings and a read replica. Every change was
+measured on its own, so every gain (and every loss) has its own explanation.
 
-Service: the same like/view counter as SIS2 (Go, PostgreSQL 17, Redis). SIS3
-changes only the database side: schema, indexes, partitioning, connection
-pooling, a read replica and server settings. Every change is measured on its
-own, so every gain has its own explanation.
+**Short version.** All changes that survived together, compared with the baseline
+at 50 concurrent clients:
+
+| Operation | RPS | p95 | p99 |
+|---|---|---|---|
+| read | 4146 → 6412 (**+55%**) | 74.3 → 54.4 ms | 81.6 → 59.8 ms |
+| views | 2788 → 3880 (**+39%**) | 65.6 → 33.7 ms | 79.8 → 49.0 ms |
+| likes | 4682 → 5058 (+8%) | 58.2 → 45.8 ms | 64.8 → 54.5 ms |
+
+A read replica added **+37%** total throughput under mixed read+write load. Most
+of the gain came from PgBouncer, which was not the change we expected to matter
+most. Two planned changes (dropping an index and partitioning `likes`) made
+reads slower and were reverted.
 
 ## 1. Workload
 
-| # | Query (from `postgres/counter/repository.go`) | Who calls it | How often |
+| # | Query (from `postgres/counter/repository.go`) | Called by | Type |
 |---|---|---|---|
-| Q1 | `GetCounters`: 20 rows of `post_counters` + `EXISTS` in `likes` for "liked by me" | every read | most frequent |
-| Q2 | `RequirePosts`: `count(*) FROM posts WHERE id = ANY(...)` | every views batch | high |
-| Q3 | `SetLike`: `SELECT ... FOR UPDATE` on the counter row, `INSERT/DELETE` in `likes`, `UPDATE` counter | every like/unlike | high, write |
-| Q4 | `ApplyBatch`: insert into `counter_flush_log`, then **one `UPDATE` per post** | worker, every 1 s | background, write |
-| Q5 | `Reconcile`: `count(*) FROM likes WHERE post_id=$1`, **for every post** | worker, every 1 min | background, heavy at scale |
+| Q1 | `GetCounters`: 20 rows of `post_counters` + "liked by me" from `likes` | every read | read |
+| Q2 | `RequirePosts`: `count(*) FROM posts WHERE id = ANY(...)` | every views batch | read |
+| Q3 | `SetLike`: `SELECT ... FOR UPDATE` on the counter row, `INSERT/DELETE` in `likes`, `UPDATE` counter | every like/unlike | write transaction |
+| Q4 | `ApplyBatch`: insert into `counter_flush_log`, then one `UPDATE` per post | worker, every 1 s | write transaction |
+| Q5 | `Reconcile`: `count(*) FROM likes WHERE post_id=$1`, for every post | worker, every 1 min | background |
 
-Reads must be fast (p95/p99). Writes are short transactions on hot rows.
-Views reach PostgreSQL only in batches through the worker (Redis absorbs them).
+Views are first collected in Redis and reach PostgreSQL only in batches
+through the worker.
 
 ## 2. Data set
 
-SIS2 used 100 posts. The whole database was a few MB and lived in
-`shared_buffers`, so indexes and plans did not matter. SIS3 seeds
-(`benchmarks/sis3/seed.sql`):
+SIS2 used 100 posts. The whole database was a few MB, so indexes and plans did
+not matter. SIS3 seeds (`benchmarks/sis3/seed.sql`):
 
-| Table | Rows | Size |
+| Table | Rows | Total size |
 |---|---|---|
-| posts | 1 000 000 | TODO |
-| likes | ~10 000 000 | TODO |
-| post_counters | 1 000 000 | TODO |
-| counter_flush_log | 2 000 000 (~23 days of batches) | TODO |
+| posts | 300 000 | 21 MB |
+| likes | 3 600 000 | 432 MB (PK 136 MB + `likes_user_post_idx` 129 MB) |
+| post_counters | 300 000 | 23 MB |
+| counter_flush_log | 2 000 000 (~23 days of batches) | 177 MB |
 
-The bench client picks random posts across all 1M (`cmd/bench -posts`), so
-the hot set no longer fits in a few pages.
+The database (~650 MB) is much larger than the default `shared_buffers`
+(128 MB). The bench client picks random posts out of all 300k
+(`cmd/bench -posts`), so the hot set no longer fits in a few pages.
 
 ## 3. Method
 
-- Separate Docker project `counters-sis3-bench` with fixed limits: API 2 CPU, PostgreSQL 2 CPU / 2 GB, replica 2 CPU / 2 GB, PgBouncer 1 CPU, Redis 1 CPU.
-- Load: `cmd/bench` over REST, operations `read`, `views`, `likes`, concurrency 10 and 50, 3 runs per point. Steps use 5 s warmup + 20 s. The final baseline and final state use 10 s + 60 s.
-- Every step: apply the change, then `run.py measure`. That saves the plans before and after load, `pg_stat_statements`, index usage and the HOT-update ratio.
-- Latency is end-to-end at the client and includes errors. p95/p99 are taken from all requests of a run, and the table shows the mean of 3 runs.
-- One laptop with other containers running in the background, so absolute numbers are rough. Compare steps with each other, not with other machines.
+- Separate Docker project `counters-sis3-bench` (`benchmarks/sis3/compose.yaml`) with fixed limits: API 2 CPU, PostgreSQL 2 CPU / 2 GB, replica 2 CPU / 2 GB, PgBouncer 1 CPU, Redis 1 CPU. Data sits on a Docker volume, not tmpfs.
+- Load: `cmd/bench` over REST, operations `read`, `views`, `likes`, **50 concurrent clients**, 2 runs per step, each run 3 s warmup + 10 s measurement. The table shows the mean of the 2 runs.
+- For every step `run.py measure` saves: request latencies, `EXPLAIN (ANALYZE, BUFFERS)` of every hot query before and after the load, `pg_stat_statements`, index usage, the HOT-update ratio, and the CPU usage and throttling of every container (cgroup `cpu.stat`).
+- Latency is end-to-end at the client and includes errors.
 
-## 4. Schema and indexes
+**This is a short profile.** It is shorter than SIS2's 60 s × 3 runs.
+Running the *same* configuration twice gave read RPS of 4119 and 5043 (§10),
+so the host noise is about ±15–20%. Steps that changed RPS by less than that are
+reported as "no measurable effect". For that reason we also report PostgreSQL CPU
+time per request, which is less noisy than RPS.
 
-### 4.1 Before (migrations 00001)
+## 4. Main finding: PostgreSQL is CPU-bound
+
+In the baseline, PostgreSQL hit its 2-CPU quota in **98% of all 100 ms
+scheduler periods**. When the quota runs out, every query waits until the next
+period. That explains the latency shape: p50 is about 3 ms, but p95 and p99 are
+60–80 ms, which is close to one throttling period. The same 40–80 ms tails were
+already in SIS2.
+
+So every change that cut **CPU per request** helped, and changes aimed at disk
+I/O or memory did not (§9).
+
+## 5. Steps and results
+
+Mean of 2 runs, c = 50. *PG CPU* is PostgreSQL CPU time per request (from cgroup
+`usage_usec`). *Throttled* is the share of 100 ms periods in which PostgreSQL
+ran out of quota. Generated by `python3 benchmarks/sis3/summarize.py`.
+
+| Step | Op | RPS | p50 ms | p95 ms | p99 ms | Errors | PG CPU ms/req | Throttled % |
+|---|---|---|---|---|---|---|---|---|
+| 00 baseline | read | 4146 | 3.41 | 74.3 | 81.6 | 0 | 0.635 | 98 |
+| | views | 2788 | 9.99 | 65.6 | 79.8 | 0 | 0.918 | 88 |
+| | likes | 4682 | 4.69 | 58.2 | 64.8 | 0 | 0.561 | 99 |
+| 01 drop index + fillfactor | read | 2556 | 4.80 | 84.3 | 92.0 | 0 | 1.031 | 99 |
+| | views | 3182 | 9.41 | 59.6 | 88.2 | 134 | 0.771 | 77 |
+| | likes | 5519 | 4.04 | 55.3 | 61.5 | 0 | 0.474 | 98 |
+| 01b index back, fillfactor only | read | 4211 | 3.26 | 74.9 | 82.3 | 0 | 0.623 | 98 |
+| | views | 3010 | 9.95 | 64.2 | 78.9 | 0 | 0.820 | 77 |
+| | likes | 4482 | 4.90 | 59.0 | 65.5 | 0 | 0.587 | 98 |
+| 01c query rewrite | read | 3996 | 3.88 | 73.7 | 82.5 | 0 | 0.657 | 98 |
+| | views | 2161 | 11.39 | 76.0 | 93.9 | 0 | 1.203 | 92 |
+| | likes | 5187 | 4.26 | 56.7 | 63.0 | 0 | 0.506 | 98 |
+| 02 partition `likes` (reverted) | read | 1514 | 6.72 | 92.4 | 98.7 | 0 | 1.732 | 98 |
+| | views | 2247 | 10.99 | 75.2 | 92.6 | 0 | 1.169 | 95 |
+| | likes | 4873 | 4.36 | 59.2 | 65.5 | 0 | 0.541 | 98 |
+| 03 `likes` back + flush log partitioned | read | 4119 | 3.37 | 74.9 | 82.4 | 0 | 0.637 | 99 |
+| | views | 2994 | 9.57 | 63.3 | 77.4 | 0 | 0.860 | 90 |
+| | likes | 5212 | 4.21 | 56.7 | 63.0 | 0 | 0.505 | 98 |
+| 04a direct (re-check, same as 03) | read | 5043 | 3.15 | 68.1 | 77.7 | 0 | 0.519 | 98 |
+| | views | 2769 | 10.46 | 66.6 | 78.9 | 0 | 0.928 | 88 |
+| | likes | 5284 | 4.24 | 55.8 | 61.9 | 0 | 0.498 | 99 |
+| 04 PgBouncer | read | 7593 | 2.79 | 55.5 | 60.5 | 0 | 0.344 | 99 |
+| | views | 4331 | 8.98 | 25.1 | 56.1 | 70 | 0.403 | 15 |
+| | likes | 5454 | 5.30 | 42.1 | 49.9 | 0 | 0.478 | 98 |
+| **05 server settings (final)** | read | **6412** | 3.53 | **54.4** | **59.8** | 0 | 0.407 | 98 |
+| | views | **3880** | 9.81 | **33.7** | **49.0** | 0 | 0.434 | 14 |
+| | likes | **5058** | 5.45 | **45.8** | **54.5** | 0 | 0.517 | 98 |
+| 06 reads on replica (separate load) | read | 3673 | 3.91 | 76.7 | 84.9 | 0 | 0.713 (replica) | 98 (replica) |
+| | views | 2293 | 10.88 | 74.8 | 97.4 | 50 | 1.126 (replica) | 93 (replica) |
+| | likes | 5209 | 5.36 | 44.6 | 52.9 | 0 | 0.502 | 98 |
+
+Errors: all errors were HTTP 503 on `views`, at most 0.4% of a run. They
+happen when a dependency call runs past its time limit (PostgreSQL 500 ms,
+Redis 100 ms) while a container is throttled. The service returns 503 by design
+in that case.
+
+## 6. Explanation of every step
+
+### Step 1: drop `likes_user_post_idx`, `fillfactor = 80` on `post_counters`
+
+Idea: "liked by me" looks up `(post_id, user_id)`, which the primary key covers,
+so the second index `(user_id, post_id)` looked useless. Dropping it saves one
+B-tree write per like/unlike. `fillfactor` leaves free space on each page so
+updates of the counter row can be **HOT** (the new row version stays on the same
+page and no index write is needed).
+
+Result:
+- **likes +18%** RPS (4682 → 5519) and CPU per like 0.561 → 0.474 ms, because one less index is written.
+- **read −38%** RPS (4146 → 2556) and CPU per read 0.635 → 1.031 ms. **Hypothesis rejected.**
+
+Why reads got slower is visible in the plan of Q1 (`plans-after-load.txt`):
+
+| Q1 plan | liked_by_me part | Buffers |
+|---|---|---|
+| with the index | *hashed SubPlan*: one `Index Only Scan` on `likes_user_post_idx` (`user_id = 1`), reads all likes of the user once, then hashes them | 8 |
+| without it | 20 separate probes of `likes_pkey`, one per post (`loops=20`) | 63 |
+
+The planner had been using the "useless" index in a clever way. So we put
+it back (step 1b).
+
+### Step 1b: index back, keep only fillfactor
+
+RPS is back to the baseline level, within noise. The fillfactor works at the
+storage level: the HOT-update share of `post_counters` went from **47.8% to
+87.6%** (`pg_stat_user_tables.n_tup_hot_upd`), so most counter updates no longer
+touch the index and leave fewer dead index entries. It gives **no RPS gain**
+because the bottleneck is CPU, not index writes on a 10 MB index. We keep it
+because it reduces bloat on the most updated table at no cost.
+
+The +18% on likes in step 1 came from dropping the index, not from fillfactor.
+
+### Step 1c: rewrite the "liked by me" query
+
+The hashed SubPlan from step 1 reads **all** likes of the user. That is cheap for
+our test user, who has about 5 likes, but it grows with every like, so a power
+user with 100k likes would make every read slow. New form:
+
+```sql
+c.post_id = ANY(ARRAY(SELECT l.post_id FROM likes l
+                      WHERE l.user_id = $2 AND l.post_id = ANY($1)))
+```
+
+The plan is one `Index Only Scan` on `likes_user_post_idx` with
+`Index Cond: (user_id = 1) AND (post_id = ANY(...))`. It reads at most 20 index
+entries, whatever the user's history. Single query: **3 buffers, 0.108 ms**
+(old form: 8 buffers, 0.325 ms).
+
+Load result: no measurable RPS change (3996 vs 4146, within noise). The query
+was already cheap for this user, and most of its cost is per-statement overhead,
+not data access (see step 4). The gain is **predictable cost for heavy users**,
+not speed for the average user. The test data does not include such a user; that
+is a limit of the data set.
+
+### Step 2: HASH-partition `likes` by `post_id` (16 partitions), reverted
+
+Expected: no big speed-up on one node, but smaller per-partition indexes and
+vacuum per partition.
+
+Result: **read −60%** (≈4000 → 1514 RPS) and CPU per read 0.657 → 1.732 ms.
+Likes: no change.
+
+Why (Q1b plan): "liked by me" filters on `user_id`, which is **not the partition
+key**. 20 random posts fall into about 13 of 16 partitions, so one index scan
+became 13 scans (**39 buffers instead of 3**). Planning time also grew about six
+times (0.07 → 0.40 ms), because the planner has to look at every partition. Pruning
+worked correctly; there was simply little to prune.
+
+Lesson: partitioning only helps when the hot queries filter on the partition key.
+For a table that fits in RAM on one node it only adds cost. It makes sense
+later, when sharding by `post_id` (SIS4), once the user-side lookup moves to its
+own table or a cache. Step 2b (`steps/02b-unpartition-likes.sql`) restores the
+plain table.
+
+### Step 3: partition `counter_flush_log` by day
+
+Problem found: the table grows forever, one row per flushed batch (~86k rows per
+day), and nothing deletes it.
+
+Catch: a partitioned table's primary key **must contain the partition key**.
+Partitioning by `applied_at` would make the key `(batch_id, applied_at)`, and
+`ON CONFLICT (batch_id)` would no longer catch a replayed batch. That breaks the
+idempotency tested in SIS2.
+
+Solution: make `batch_id` a **UUIDv7**, which starts with a millisecond
+timestamp, and range-partition on `batch_id` itself, one partition per day. The
+key stays `batch_id`, and idempotency is kept. Old random v4 IDs go into a
+`DEFAULT` partition that can be dropped once the retention period has passed.
+
+Retention, one day = 86 400 rows (`benchmarks/results/sis3-03-retention/`):
+
+| | Time | WAL written | Dead rows left for VACUUM |
+|---|---|---|---|
+| Before: `DELETE ... WHERE applied_at` in one day | 229 ms | 8.6 MB | 86 400 |
+| After: `DROP TABLE counter_flush_log_<day>` | 4.6 ms | 3 KB | 0 |
+
+Load RPS did not change (step 03 row vs step 01c), as expected: one insert per
+second is not on the hot path.
+
+*Not done yet:* the one-line code change in `internal/infrastructure/redis/views.go`
+(`uuid.NewString()` → `uuid.Must(uuid.NewV7()).String()`), plus a job that
+creates tomorrow's partition and drops old ones. The demo inserted v7 IDs
+directly. Until the code change, new batches land in the `DEFAULT` partition.
+
+### Step 4: PgBouncer (transaction pooling)
+
+The API connects to PgBouncer, which shares 20 server connections. The worker
+still connects directly (see below).
+
+Result, the largest gain of the work:
+- **read +50–85%** RPS (5043 / 4119 → 7593), p95 68–75 → 55.5 ms, p99 78–82 → 60.5 ms;
+- **views +45–56%** RPS, p95 63–67 → 25 ms;
+- likes: p95 56 → 42 ms, RPS about the same.
+
+Because the jump was surprising, we re-ran the direct setup (row 04a) right
+before. The gain is real, and it shows in CPU: PostgreSQL CPU per read fell
+0.52–0.64 → **0.34 ms**, per views request 0.86–0.93 → **0.40 ms**.
+
+What we know:
+- the number of server connections did not change (20 from the API pool vs 20 from PgBouncer);
+- plans and buffers per call are the same (`pg_stat_statements`: about 82 buffers per read in both cases);
+- but the mean execution time of the read query fell 0.242 → 0.113 ms, and of `RequirePosts` 0.248 → 0.085 ms;
+- the gain is in single-statement queries (read, views). Likes, which are transactions waiting on row locks, did not get cheaper per request.
+
+So the saving is not in the plan but in **per-statement overhead**. Our
+hypothesis, **not proven**: the Go driver `lib/pq` writes each protocol message
+(Parse, Bind, Execute, Sync) with a separate network write. PgBouncer reads them
+and forwards them in larger chunks, so each PostgreSQL backend wakes up and makes
+system calls less often. This could be checked with `strace -c` on a backend or
+`perf`; that is not done.
+
+Fairness note: PgBouncer itself used about 0.4 CPU cores during the read run.
+That CPU comes from its own 1-CPU container, so the system as a whole had more
+CPU than in the direct setup. Even so, the gain is larger than PgBouncer's cost.
+
+**Catch found: the worker cannot use PgBouncer.** It takes a session-level
+`pg_try_advisory_lock` so that only one worker runs. In transaction mode the
+server connection goes back to the pool after every transaction, so the lock
+would stay on a random connection. The worker connects to PostgreSQL directly
+(`compose.yaml`). `lib/pq` uses unnamed prepared statements, which work in
+transaction mode.
+
+### Step 5: server settings
+
+`shared_buffers` 128 → 512 MB, `effective_cache_size` 1.5 GB,
+`random_page_cost` 1.1, `work_mem` 16 MB, `max_wal_size` 2 GB,
+`wal_compression` lz4 (`steps/05-config.sql`).
+
+Result: **no measurable effect**. Read 7593 → 6412 RPS and likes 5454 → 5058,
+both within noise in the wrong direction; p95/p99 the same.
+
+Why: the bottleneck is CPU, not disk or memory. Even with 128 MB, almost all
+reads were already cache hits (for example `shared_blks_read` 392 vs
+`shared_blks_hit` 10.6M for Q1), because the OS page cache holds the rest of the
+650 MB database. The plans did not change either. We keep these settings because
+they are correct for the hardware, but we do not claim a gain.
+
+Deliberately **not** changed: `synchronous_commit` stays `on`. Turning it off
+would speed up writes, but a crash could lose likes that were already confirmed
+to the user.
+
+### Step 6: read replica
+
+Async streaming replica (`pg_basebackup -R`, `benchmarks/sis3/replica.sh`), with
+the same settings as the primary. `GetCounters` and `RequirePosts` go to the
+replica (`POSTGRES_REPLICA_DSN`, `counter.Repository.WithReader`). All writes and
+the worker stay on the primary.
+
+**Separate load (table row 06).** Reads on the replica were *slower* (3673 vs
+6412 RPS), for two reasons. First, the replica was reached directly, not through
+PgBouncer, so it lost the step 4 gain: its CPU per read is 0.71 ms, the same as
+the direct setup. Second, with reads and writes tested separately there is no
+load to take off the primary: the replica (also 2 CPU) is simply throttled
+instead of the primary.
+
+**Mixed load** is where a replica matters: 25 clients reading and 25 liking at
+the same time, both setups direct to PostgreSQL
+(`benchmarks/results/sis3-06-replica/mixed-*`):
+
+| Setup | read RPS / p95 / p99 | likes RPS / p95 / p99 | Total RPS |
+|---|---|---|---|
+| primary only | 3186 / 58.5 / 64.7 ms | 2005 / 62.6 / 67.6 ms | 5191 |
+| reads on replica | 2404 / 71.8 / 82.2 ms | 4683 / 31.4 / 46.0 ms | **7087 (+37%)** |
+
+Writes no longer compete with reads for the primary's CPU: likes **×2.3**, and
+their p95 is halved. Reads got slower (−25%): the replica is the same small 2-CPU
+box, it also replays the WAL of twice as many writes, and it does not go through
+PgBouncer. With PgBouncer in front of the replica, or more replicas, reads would
+grow too; that was not measured.
+
+**Replication lag:** `replay_lag` in `pg_stat_replication` stayed between 0.3 ms
+and 203 ms under load (most samples below 1 ms; the 203 ms sample came during
+the views run). A write followed by polling the replica (`run.py lag`, 30
+probes) took 78 ms p50 and 92 ms max, but that includes `docker exec` overhead
+of about 70 ms per call.
+
+**Risk: read-your-writes.** A user likes a post and the next read goes to the
+replica. If the replica is behind, `liked_by_me` is still `false`. Options:
+- send this user's reads to the primary for a short time after their write;
+- wait until the replica has replayed the write's LSN;
+- let the client update its own UI after a successful like. This is the cheapest, and it fits this app, because counters are already eventually consistent: views arrive through Redis with up to 1 s delay.
+
+Failover is not automated. Without Patroni or similar, losing the primary means
+promoting the replica by hand.
+
+## 7. Schema after SIS3
 
 ```
 posts(id PK, title)
-post_counters(post_id PK → posts, likes_count, views_count)
+post_counters(post_id PK → posts, likes_count, views_count)   fillfactor 80
 likes(post_id → posts, user_id, created_at, PK(post_id, user_id))
-  + likes_user_post_idx(user_id, post_id)
-counter_flush_log(batch_id uuid PK, applied_at)
+  + likes_user_post_idx(user_id, post_id)                      kept: serves liked_by_me
+counter_flush_log(batch_id uuid PK, applied_at)                RANGE on batch_id (UUIDv7), daily
 ```
 
-### 4.2 Changes and why
+Migrations are not changed yet. The step SQL files are what was measured. To
+adopt the results: add a migration with the fillfactor and the flush-log
+partitioning, plus the UUIDv7 change.
 
-| Change | Why |
-|---|---|
-| Drop `likes_user_post_idx` | No query filters by `user_id` alone. "Liked by me" is `(post_id, user_id)`, which the PK covers. The extra index costs one more B-tree write on every like/unlike. Smoke run showed the planner sometimes uses it for a *hashed SubPlan* (read all likes of the user, then hash). That is fine for a new user and bad for a power user. |
-| `post_counters` `fillfactor = 80` | The row is updated on every like and every flush. No indexed column changes, so PostgreSQL can do a **HOT update** (new row version on the same page, no index write), but only if the page has free space. Default fillfactor 100 leaves none. |
-| `ApplyBatch`: one `UPDATE ... FROM unnest(ids, deltas)` instead of N updates | N round trips become 1. Plan Q4b is in `explain.sql`. *Code change, optional step.* |
-| HASH partitions on `likes(post_id)` | see §6 |
-| RANGE partitions on `counter_flush_log` | see §6 |
+## 8. Other findings
 
-## 5. Query plans (EXPLAIN ANALYZE, BUFFERS)
+- **The reconciler does not scale.** It runs one transaction per post every minute: 300k transactions per minute now, 1M at SIS1 scale. During measurements it was disabled (`RECONCILE_INTERVAL=24h`). Fix: reconcile only posts that changed (a dirty set in Redis), or many posts per transaction.
+- **`ApplyBatch` sends one `UPDATE` per post.** For 20 posts, a single `UPDATE ... FROM unnest(ids, deltas)` ran in 0.117 ms in one round trip, against about 0.045 ms × 20 plus 20 round trips (Q4/Q4b in `plans-*.txt`). Not implemented; the worker is not on the hot path.
+- **`RequirePosts` hits the database on every views batch**, only to check that the posts exist. It could be served from a cache of post IDs (caching topic, not in SIS3 scope).
 
-Full output: `benchmarks/results/sis3-<step>/plans-*.txt`. Put the short form
-here: plan shape, execution time, buffers hit/read.
+## 9. What helped and what did not
 
-| Query | Before: plan / time / buffers | After: plan / time / buffers | What changed |
-|---|---|---|---|
-| Q1 GetCounters | TODO | TODO | TODO |
-| Q2 RequirePosts | TODO | TODO | TODO |
-| Q3 SetLike (3 statements) | TODO | TODO | TODO |
-| Q4 ApplyBatch (per post vs batched) | TODO | TODO | TODO |
-| Q5 Reconcile (one post) | TODO | TODO | TODO |
-
-Seen in the smoke run (20k posts, not final):
-- Q1 before: `Index Scan post_counters_pkey` + hashed `SubPlan` over `likes_user_post_idx` (`user_id = 1`).
-- Q1 after partitioning: the SubPlan is an `Append` over 16 partitions, but **run-time pruning** touches only one partition per post (loops add up to 20). Planning time went up from about 0.2 ms to about 0.8 ms (one sample), which is the cost of partitioning a table with 16 children.
-- Q2 is an `Index Only Scan` on `posts_pkey`, but with `Heap Fetches` > 0 until VACUUM sets the visibility map.
-
-## 6. Partitioning
-
-### 6.1 `likes`: HASH by `post_id`, 16 partitions
-
-Every like query filters on `post_id`, so each query touches exactly one partition.
-
-**Expected:** point lookups will **not** get much faster on one node, because a B-tree over 10M rows is only about one level deeper than over 600k. The real gains:
-- each partition's index is 1/16 of the size, so its upper levels stay in cache;
-- autovacuum and `REINDEX` work on one partition at a time;
-- it gets the table ready for sharding by `post_id` later (same key).
-
-Cost: more planning time and an `Append` node.
-
-| Metric | Before | After |
+| Change | Effect | Kept |
 |---|---|---|
-| read p95 / p99 (c=50) | TODO | TODO |
-| likes p95 / p99 (c=50) | TODO | TODO |
-| Q1 planning time | TODO | TODO |
-| likes PK index depth / size | TODO | TODO |
+| Drop `likes_user_post_idx` | likes +18%, read −38% | no |
+| `fillfactor 80` | HOT 48% → 88%, no RPS change | yes |
+| Bounded "liked by me" query | 8 → 3 buffers; protects heavy users; no RPS change | yes |
+| HASH partitions on `likes` | read −60% | no |
+| Daily partitions on flush log | retention 229 ms + 8.6 MB WAL → 4.6 ms + 3 KB | yes (needs UUIDv7 in code) |
+| PgBouncer | read +50–85%, views +45%, p95/p99 −25–60% | yes (API only) |
+| Server settings | no effect (CPU-bound) | yes |
+| Read replica | +37% total under mixed load, likes ×2.3, reads −25% | yes, with PgBouncer in front of the replica as next step |
 
-### 6.2 `counter_flush_log`: RANGE by day
+## 10. Limits
 
-Problem found: the table grows forever. One row per flushed batch is about 86k rows a day, and nothing deletes them.
+- Short profile (2 × 10 s) on one laptop with other projects' containers running. Same-config re-runs differ by ~15–20% (for example step 03 vs 04a), so only larger effects are claimed.
+- REST only, 50 clients only.
+- Synthetic data: posts chosen uniformly, no popularity skew, and every read uses `user_id = 1`, a light user.
+- Async replica only, no failover, no network between nodes.
+- Test authentication (`X-User-ID`).
+- The cause of the PgBouncer gain is a hypothesis, not proven.
 
-Retention through daily partitions means `DROP TABLE` of an old day: instant, with no dead rows and no vacuum.
+## 11. AI usage
 
-Catch: a partitioned table's primary key **must include the partition key**.
-Partitioning by `applied_at` would make the key `(batch_id, applied_at)`, and
-`ON CONFLICT (batch_id)` could no longer catch a replayed batch. That would break
-idempotency, which SIS2 tested.
+Scripts, step SQL, measurements and this report were prepared with an AI
+assistant (Claude Code). The author checks the numbers against the result
+files and must be able to explain every plan and trade-off.
 
-Solution: generate `batch_id` as **UUIDv7**, which is time-ordered, and partition
-on `batch_id` itself. The key stays `batch_id` alone. Side effect: new IDs land on
-the right edge of the B-tree instead of random pages (random v4 keys cause page
-splits).
+## 12. Reproduce
 
-| Metric | Before | After |
-|---|---|---|
-| Delete 1 day of rows | TODO (`DELETE`, time + WAL) | TODO (`DROP` partition) |
-| flush-log insert p99 | TODO | TODO |
-
-## 7. Read replica
-
-Async streaming replica (`pg_basebackup -R`). `GetCounters` and `RequirePosts`
-go to the replica, and everything that writes stays on the primary
-(`counter.Repository.WithReader`). The worker uses the primary only.
-
-Why these reads are fine on a replica: counters are already eventually
-consistent, since views come through Redis with a delay of up to 1 s.
-
-Risk: **read-your-writes**. A user likes a post and reads it back from the
-replica. If the replica is behind, `liked_by_me` is still `false`. Ways to deal
-with it, to discuss:
-- read from the primary for N ms after this user's write (sticky);
-- wait for the replica to reach the write's LSN;
-- let the client update its own UI after a successful like (cheapest).
-
-| Metric | Primary only | With replica |
-|---|---|---|
-| read RPS / p95 / p99 (c=50) | TODO | TODO |
-| likes p95 / p99 (c=50), primary less busy | TODO | TODO |
-| replica `replay_lag` under load (p50 / max) | – | TODO |
-| write → visible on replica (`run.py lag`) | – | TODO |
-
-**Expected:** read throughput goes up because reads get their own 2 CPUs.
-Writes get faster too because the primary no longer serves reads. Lag stays in
-milliseconds locally.
-
-Failover is not automated here. Without Patroni or similar, losing the primary
-means promoting the replica by hand.
-
-## 8. Connection pooling
-
-Before: each Go process has its own pool (`database/sql`, max 20 open). Now it
-is set through `POSTGRES_MAX_OPEN_CONNS` / `POSTGRES_MAX_IDLE_CONNS`.
-
-Every PostgreSQL connection is a separate OS process with its own memory, and
-too many active ones fight over CPU and locks. PgBouncer in **transaction**
-mode lets many client connections share a small set of server connections.
-
-Catch found: the worker takes a **session-level** `pg_try_advisory_lock` so that
-only one worker runs. In transaction mode the server connection goes back to the
-pool after each transaction, so the lock would belong to some random session.
-The worker therefore connects to PostgreSQL directly, and only the API goes
-through PgBouncer. `lib/pq` uses unnamed prepared statements, which work in
-transaction mode.
-
-| Setup | read p95 / p99 (c=50) | likes p95 / p99 (c=50) | server connections |
-|---|---|---|---|
-| Go pool 20, direct | TODO | TODO | TODO |
-| Go pool 100, direct | TODO | TODO | TODO |
-| PgBouncer, pool 20 | TODO | TODO | TODO |
-
-**Expected:** with one API instance, PgBouncer adds one network hop and gains
-little. Its value shows with many API instances (N × 20 connections without it).
-If there is no gain, say so.
-
-## 9. Server settings
-
-| Setting | Default | Set | Why |
-|---|---|---|---|
-| shared_buffers | 128MB | 512MB | the hot set of indexes and counters must fit |
-| effective_cache_size | 4GB | 1536MB | tell the planner how much memory the container really has |
-| random_page_cost | 4 | 1.1 | SSD: random read costs about the same as sequential |
-| work_mem | 4MB | 16MB | aggregates and sorts |
-| max_wal_size | 1GB | 2GB | fewer forced checkpoints under writes |
-| synchronous_commit | on | **on (unchanged)** | off would be a big write gain, but a crash can lose likes that were already acknowledged |
-
-## 10. Before / after summary
-
-Mean of 3 runs, REST.
-
-| Step | read c=50 RPS | read p95 | read p99 | likes c=50 RPS | likes p95 | likes p99 | views p99 |
-|---|---|---|---|---|---|---|---|
-| 00 baseline | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
-| 01 indexes + fillfactor | TODO | | | | | | |
-| 02 partition likes | TODO | | | | | | |
-| 03 partition flush log | TODO | | | | | | |
-| 04 PgBouncer | TODO | | | | | | |
-| 05 settings | TODO | | | | | | |
-| 06 read replica | TODO | | | | | | |
-| **final vs baseline (60 s)** | TODO | | | | | | |
-
-## 11. Explanation of every gain
-
-For every row in §10: what changed in the plan or the system, which metric shows
-it, and how big the effect is. Template:
-
-> **Step N: <name>.** Plan / stat change: *TODO (e.g. HOT ratio 0% → 95%,
-> idx_scan, buffers read → hit)*. Effect: *p99 X → Y ms*. Why: *one sentence*.
-
-If a step gave no gain (likely for partitioning and PgBouncer with a single
-API instance), say it and explain why. That is a valid result.
-
-## 12. Other findings
-
-- **The reconciler does not scale.** It runs one transaction per post every minute, which at 1M posts is 1M transactions a minute. In the bench it is turned off during the measurement window (`RECONCILE_INTERVAL=24h`). Fix ideas: reconcile only posts that changed (a dirty set in Redis), or batches of posts per transaction.
-- **`RequirePosts` hits PostgreSQL on every views batch.** It could go to the replica (done), or to a Redis/in-process cache of existing post IDs (caching topic, out of SIS3 scope).
-- **p99 around 40–75 ms already in SIS2**, on a container with `cpus: 2`. Possibly CFS throttling (100 ms quota period). Check `nr_throttled` in the container's `cpu.stat` before blaming the database.
-
-## 13. Limits
-
-- One host, no real network, background load from other containers.
-- Async replica only, no automatic failover.
-- Synthetic data: uniform post choice, no Zipf-like popularity skew.
-- Test auth (`X-User-ID`); every read uses `user_id = 1`.
-
-## 14. AI usage
-
-Scripts, step SQL and this draft were prepared with an AI assistant (Claude Code).
-The author checks every number against the result files and must be able to
-explain every plan and trade-off.
-
-## 15. Reproduce
-
-See `benchmarks/sis3/README.md`. Raw results: `benchmarks/results/sis3-*`.
+See `benchmarks/sis3/README.md`. Raw results are in `benchmarks/results/sis3-*`.
+The step table comes from `python3 benchmarks/sis3/summarize.py`.

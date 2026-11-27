@@ -1,0 +1,442 @@
+[
+  {
+    "concurrency": 50,
+    "elapsedSeconds": 10.00509551,
+    "errorCounts": {},
+    "errors": 0,
+    "go": "go1.26.2",
+    "latencyPopulation": "all attempts including failed requests; includes in-flight drain",
+    "operation": "read",
+    "p50ms": 4.772502,
+    "p95ms": 84.199181,
+    "p99ms": 92.550353,
+    "protocol": "rest",
+    "requestedDuration": "10s",
+    "retries": 0,
+    "rps": 2577.986384459812,
+    "success": 25793,
+    "successfulRps": 2577.986384459812,
+    "warmup": "3s",
+    "run": 1,
+    "command": [
+      "/tmp/highload-counters-bench-sis3",
+      "-protocol",
+      "rest",
+      "-address",
+      "http://localhost:28080",
+      "-op",
+      "read",
+      "-posts",
+      "300000",
+      "-concurrency",
+      "50",
+      "-duration",
+      "10s",
+      "-warmup",
+      "3s",
+      "-retries",
+      "0"
+    ],
+    "replication": [
+      {
+        "app": "walreceiver",
+        "state": "streaming",
+        "replay_lag": null,
+        "lag_bytes": 0
+      }
+    ],
+    "cpu": {
+      "api": {
+        "periods": 132,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 6.2
+      },
+      "postgres": {
+        "periods": 133,
+        "throttled": 132,
+        "throttledPct": 99.2,
+        "cpuSeconds": 26.41
+      },
+      "postgres-replica": {
+        "periods": 56,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 0.34
+      },
+      "pgbouncer": {
+        "periods": 2,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 0.02
+      }
+    }
+  },
+  {
+    "concurrency": 50,
+    "elapsedSeconds": 10.0035026,
+    "errorCounts": {},
+    "errors": 0,
+    "go": "go1.26.2",
+    "latencyPopulation": "all attempts including failed requests; includes in-flight drain",
+    "operation": "read",
+    "p50ms": 4.818009,
+    "p95ms": 84.42281200000001,
+    "p99ms": 91.45627999999999,
+    "protocol": "rest",
+    "requestedDuration": "10s",
+    "retries": 0,
+    "rps": 2534.7121917077325,
+    "success": 25356,
+    "successfulRps": 2534.7121917077325,
+    "warmup": "3s",
+    "run": 2,
+    "command": [
+      "/tmp/highload-counters-bench-sis3",
+      "-protocol",
+      "rest",
+      "-address",
+      "http://localhost:28080",
+      "-op",
+      "read",
+      "-posts",
+      "300000",
+      "-concurrency",
+      "50",
+      "-duration",
+      "10s",
+      "-warmup",
+      "3s",
+      "-retries",
+      "0"
+    ],
+    "replication": [
+      {
+        "app": "walreceiver",
+        "state": "streaming",
+        "replay_lag": "00:00:00.000553",
+        "lag_bytes": 0
+      }
+    ],
+    "cpu": {
+      "api": {
+        "periods": 132,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 6.09
+      },
+      "postgres": {
+        "periods": 133,
+        "throttled": 131,
+        "throttledPct": 98.5,
+        "cpuSeconds": 26.32
+      },
+      "postgres-replica": {
+        "periods": 61,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 0.35
+      },
+      "pgbouncer": {
+        "periods": 4,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 0.02
+      }
+    }
+  },
+  {
+    "concurrency": 50,
+    "elapsedSeconds": 10.006547593,
+    "errorCounts": {},
+    "errors": 0,
+    "go": "go1.26.2",
+    "latencyPopulation": "all attempts including failed requests; includes in-flight drain",
+    "operation": "views",
+    "p50ms": 9.851878000000001,
+    "p95ms": 60.354101,
+    "p99ms": 79.65408199999999,
+    "protocol": "rest",
+    "requestedDuration": "10s",
+    "retries": 0,
+    "rps": 3059.29689690529,
+    "success": 30613,
+    "successfulRps": 3059.29689690529,
+    "warmup": "3s",
+    "run": 1,
+    "command": [
+      "/tmp/highload-counters-bench-sis3",
+      "-protocol",
+      "rest",
+      "-address",
+      "http://localhost:28080",
+      "-op",
+      "views",
+      "-posts",
+      "300000",
+      "-concurrency",
+      "50",
+      "-duration",
+      "10s",
+      "-warmup",
+      "3s",
+      "-retries",
+      "0"
+    ],
+    "replication": [
+      {
+        "app": "walreceiver",
+        "state": "streaming",
+        "replay_lag": "00:00:00.000493",
+        "lag_bytes": 0
+      }
+    ],
+    "cpu": {
+      "api": {
+        "periods": 133,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 10.05
+      },
+      "postgres": {
+        "periods": 132,
+        "throttled": 105,
+        "throttledPct": 79.5,
+        "cpuSeconds": 24.68
+      },
+      "postgres-replica": {
+        "periods": 69,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 0.32
+      },
+      "pgbouncer": {
+        "periods": 4,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 0.01
+      }
+    }
+  },
+  {
+    "concurrency": 50,
+    "elapsedSeconds": 10.098105553,
+    "errorCounts": {
+      "HTTP 503": 134
+    },
+    "errors": 134,
+    "go": "go1.26.2",
+    "latencyPopulation": "all attempts including failed requests; includes in-flight drain",
+    "operation": "views",
+    "p50ms": 8.97661,
+    "p95ms": 58.777808,
+    "p99ms": 96.793757,
+    "protocol": "rest",
+    "requestedDuration": "10s",
+    "retries": 0,
+    "rps": 3304.0850905037078,
+    "success": 33231,
+    "successfulRps": 3290.815274764835,
+    "warmup": "3s",
+    "run": 2,
+    "command": [
+      "/tmp/highload-counters-bench-sis3",
+      "-protocol",
+      "rest",
+      "-address",
+      "http://localhost:28080",
+      "-op",
+      "views",
+      "-posts",
+      "300000",
+      "-concurrency",
+      "50",
+      "-duration",
+      "10s",
+      "-warmup",
+      "3s",
+      "-retries",
+      "0"
+    ],
+    "replication": [
+      {
+        "app": "walreceiver",
+        "state": "streaming",
+        "replay_lag": null,
+        "lag_bytes": 0
+      }
+    ],
+    "cpu": {
+      "api": {
+        "periods": 132,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 10.43
+      },
+      "postgres": {
+        "periods": 133,
+        "throttled": 98,
+        "throttledPct": 73.7,
+        "cpuSeconds": 24.52
+      },
+      "postgres-replica": {
+        "periods": 53,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 0.29
+      },
+      "pgbouncer": {
+        "periods": 2,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 0.01
+      }
+    }
+  },
+  {
+    "concurrency": 50,
+    "elapsedSeconds": 10.006500529,
+    "errorCounts": {},
+    "errors": 0,
+    "go": "go1.26.2",
+    "latencyPopulation": "all attempts including failed requests; includes in-flight drain",
+    "operation": "likes",
+    "p50ms": 4.049534,
+    "p95ms": 55.128561000000005,
+    "p99ms": 61.242686,
+    "protocol": "rest",
+    "requestedDuration": "10s",
+    "retries": 0,
+    "rps": 5517.313454388765,
+    "success": 55209,
+    "successfulRps": 5517.313454388765,
+    "warmup": "3s",
+    "run": 1,
+    "command": [
+      "/tmp/highload-counters-bench-sis3",
+      "-protocol",
+      "rest",
+      "-address",
+      "http://localhost:28080",
+      "-op",
+      "likes",
+      "-posts",
+      "300000",
+      "-concurrency",
+      "50",
+      "-duration",
+      "10s",
+      "-warmup",
+      "3s",
+      "-retries",
+      "0"
+    ],
+    "replication": [
+      {
+        "app": "walreceiver",
+        "state": "streaming",
+        "replay_lag": "00:00:00.001026",
+        "lag_bytes": 0
+      }
+    ],
+    "cpu": {
+      "api": {
+        "periods": 132,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 10.52
+      },
+      "postgres": {
+        "periods": 132,
+        "throttled": 130,
+        "throttledPct": 98.5,
+        "cpuSeconds": 26.14
+      },
+      "postgres-replica": {
+        "periods": 132,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 1.6
+      },
+      "pgbouncer": {
+        "periods": 8,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 0.01
+      }
+    }
+  },
+  {
+    "concurrency": 50,
+    "elapsedSeconds": 10.005586205,
+    "errorCounts": {},
+    "errors": 0,
+    "go": "go1.26.2",
+    "latencyPopulation": "all attempts including failed requests; includes in-flight drain",
+    "operation": "likes",
+    "p50ms": 4.026992,
+    "p95ms": 55.449845,
+    "p99ms": 61.708514,
+    "protocol": "rest",
+    "requestedDuration": "10s",
+    "retries": 0,
+    "rps": 5521.1157915359745,
+    "success": 55242,
+    "successfulRps": 5521.1157915359745,
+    "warmup": "3s",
+    "run": 2,
+    "command": [
+      "/tmp/highload-counters-bench-sis3",
+      "-protocol",
+      "rest",
+      "-address",
+      "http://localhost:28080",
+      "-op",
+      "likes",
+      "-posts",
+      "300000",
+      "-concurrency",
+      "50",
+      "-duration",
+      "10s",
+      "-warmup",
+      "3s",
+      "-retries",
+      "0"
+    ],
+    "replication": [
+      {
+        "app": "walreceiver",
+        "state": "streaming",
+        "replay_lag": "00:00:00.000858",
+        "lag_bytes": 0
+      }
+    ],
+    "cpu": {
+      "api": {
+        "periods": 132,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 10.52
+      },
+      "postgres": {
+        "periods": 132,
+        "throttled": 130,
+        "throttledPct": 98.5,
+        "cpuSeconds": 26.16
+      },
+      "postgres-replica": {
+        "periods": 132,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 1.57
+      },
+      "pgbouncer": {
+        "periods": 2,
+        "throttled": 0,
+        "throttledPct": 0.0,
+        "cpuSeconds": 0.01
+      }
+    }
+  }
+]

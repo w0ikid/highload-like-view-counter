@@ -11,6 +11,8 @@ CREATE TABLE likes_part (
     created_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (post_id, user_id)
 ) PARTITION BY HASH (post_id);
+-- Keep the user-side index (step 1b): it serves liked_by_me.
+CREATE INDEX likes_part_user_post_idx ON likes_part(user_id, post_id);
 SELECT format('CREATE TABLE likes_p%s PARTITION OF likes_part FOR VALUES WITH (MODULUS 16, REMAINDER %s)', i, i)
 FROM generate_series(0, 15) i \gexec
 INSERT INTO likes_part SELECT post_id, user_id, created_at FROM likes;

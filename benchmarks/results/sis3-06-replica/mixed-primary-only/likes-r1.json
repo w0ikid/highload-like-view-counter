@@ -1,0 +1,19 @@
+{
+ "concurrency": 25,
+ "elapsedSeconds": 10.002010608,
+ "errorCounts": {},
+ "errors": 0,
+ "go": "go1.26.2",
+ "latencyPopulation": "all attempts including failed requests; includes in-flight drain",
+ "operation": "likes",
+ "p50ms": 5.604827,
+ "p95ms": 62.175975,
+ "p99ms": 67.191423,
+ "protocol": "rest",
+ "requestedDuration": "10s",
+ "retries": 0,
+ "rps": 1983.2012559689138,
+ "success": 19836,
+ "successfulRps": 1983.2012559689138,
+ "warmup": "3s"
+}

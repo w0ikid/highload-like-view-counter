@@ -1,0 +1,197 @@
+ setseed 
+---------
+ 
+(1 row)
+
+ids = {54324,106533,170858,64160,36445,28278,24617,248244,280982,262775,282986,264529,234910,251512,191189,126932,147263,58227,82220,39248}
+### Q1 GetCounters, original EXISTS form (read, 20 posts, liked_by_me for user 1)
+                                                                                    QUERY PLAN                                                                                     
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using post_counters_pkey on post_counters c  (cost=0.42..104.97 rows=20 width=25) (actual time=0.874..1.404 rows=20 loops=1)
+   Index Cond: (post_id = ANY ('{54324,106533,170858,64160,36445,28278,24617,248244,280982,262775,282986,264529,234910,251512,191189,126932,147263,58227,82220,39248}'::bigint[]))
+   Buffers: shared hit=39 read=53
+   I/O Timings: shared read=1.292
+   SubPlan 2
+     ->  Index Only Scan using likes_user_post_idx on likes l  (cost=0.43..6.00 rows=4 width=8) (actual time=0.257..0.728 rows=5 loops=1)
+           Index Cond: (user_id = 1)
+           Heap Fetches: 5
+           Buffers: shared hit=3 read=9
+           I/O Timings: shared read=0.680
+ Settings: effective_cache_size = '1536MB', random_page_cost = '1.1', work_mem = '16MB'
+ Planning:
+   Buffers: shared hit=29 read=4 dirtied=2
+   I/O Timings: shared read=0.131
+ Planning Time: 0.368 ms
+ Execution Time: 1.438 ms
+(16 rows)
+
+### Q1b GetCounters, rewritten (step 1c): one bounded scan of the user index
+                                                                                                  QUERY PLAN                                                                                                   
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using post_counters_pkey on post_counters c  (cost=32.33..84.13 rows=20 width=25) (actual time=0.026..0.042 rows=20 loops=1)
+   Index Cond: (post_id = ANY ('{54324,106533,170858,64160,36445,28278,24617,248244,280982,262775,282986,264529,234910,251512,191189,126932,147263,58227,82220,39248}'::bigint[]))
+   Buffers: shared hit=83
+   InitPlan 1
+     ->  Index Only Scan using likes_user_post_idx on likes l  (cost=0.43..31.91 rows=1 width=8) (actual time=0.012..0.012 rows=0 loops=1)
+           Index Cond: ((user_id = 1) AND (post_id = ANY ('{54324,106533,170858,64160,36445,28278,24617,248244,280982,262775,282986,264529,234910,251512,191189,126932,147263,58227,82220,39248}'::bigint[])))
+           Heap Fetches: 0
+           Buffers: shared hit=3
+ Planning Time: 0.047 ms
+ Execution Time: 0.066 ms
+(10 rows)
+
+### Q2 RequirePosts (every views request)
+                                                                                     QUERY PLAN                                                                                     
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=30.85..30.86 rows=1 width=8) (actual time=0.533..0.533 rows=1 loops=1)
+   Buffers: shared hit=36 read=25
+   I/O Timings: shared read=0.494
+   ->  Index Only Scan using posts_pkey on posts  (cost=0.42..30.80 rows=20 width=0) (actual time=0.162..0.529 rows=20 loops=1)
+         Index Cond: (id = ANY ('{54324,106533,170858,64160,36445,28278,24617,248244,280982,262775,282986,264529,234910,251512,191189,126932,147263,58227,82220,39248}'::bigint[]))
+         Heap Fetches: 0
+         Buffers: shared hit=36 read=25
+         I/O Timings: shared read=0.494
+ Planning:
+   Buffers: shared hit=23 read=2
+   I/O Timings: shared read=0.012
+ Planning Time: 0.142 ms
+ Execution Time: 0.548 ms
+(13 rows)
+
+### Q3 SetLike (lock counter row, insert like, bump counter)
+BEGIN
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ LockRows  (cost=0.42..2.65 rows=1 width=14) (actual time=0.081..0.082 rows=1 loops=1)
+   Buffers: shared hit=3 read=3 dirtied=1
+   I/O Timings: shared read=0.026
+   ->  Index Scan using post_counters_pkey on post_counters  (cost=0.42..2.64 rows=1 width=14) (actual time=0.026..0.026 rows=1 loops=1)
+         Index Cond: (post_id = 14)
+         Buffers: shared hit=2 read=2
+         I/O Timings: shared read=0.015
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.044 ms
+ Execution Time: 0.093 ms
+(11 rows)
+
+                                         QUERY PLAN                                          
+---------------------------------------------------------------------------------------------
+ Insert on likes  (cost=0.00..0.01 rows=0 width=0) (actual time=0.438..0.438 rows=0 loops=1)
+   Conflict Resolution: NOTHING
+   Tuples Inserted: 1
+   Conflicting Tuples: 0
+   Buffers: shared hit=9 read=7 dirtied=3
+   I/O Timings: shared read=0.357
+   ->  Result  (cost=0.00..0.01 rows=1 width=24) (actual time=0.001..0.001 rows=1 loops=1)
+ Planning:
+   Buffers: shared hit=5 read=1
+   I/O Timings: shared read=0.010
+ Planning Time: 0.053 ms
+ Trigger for constraint likes_plain_post_id_fkey: time=0.216 calls=1
+ Execution Time: 0.660 ms
+(13 rows)
+
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Update on post_counters  (cost=0.42..2.64 rows=0 width=0) (actual time=0.056..0.056 rows=0 loops=1)
+   Buffers: shared hit=13 dirtied=1
+   ->  Index Scan using post_counters_pkey on post_counters  (cost=0.42..2.64 rows=1 width=14) (actual time=0.010..0.011 rows=1 loops=1)
+         Index Cond: (post_id = 14)
+         Buffers: shared hit=4
+ Planning Time: 0.015 ms
+ Execution Time: 0.169 ms
+(7 rows)
+
+ROLLBACK
+### Q4 ApplyBatch, current form: one UPDATE per post
+BEGIN
+                                               QUERY PLAN                                                
+---------------------------------------------------------------------------------------------------------
+ Insert on counter_flush_log  (cost=0.00..0.01 rows=0 width=0) (actual time=1.146..1.146 rows=0 loops=1)
+   Conflict Resolution: NOTHING
+   Tuples Inserted: 1
+   Conflicting Tuples: 0
+   Buffers: shared hit=71 read=11 dirtied=2
+   I/O Timings: shared read=0.691
+   ->  Result  (cost=0.00..0.01 rows=1 width=24) (actual time=0.007..0.007 rows=1 loops=1)
+ Planning Time: 0.006 ms
+ Execution Time: 1.582 ms
+(9 rows)
+
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Update on post_counters  (cost=0.42..2.64 rows=0 width=0) (actual time=0.033..0.033 rows=0 loops=1)
+   Buffers: shared hit=7
+   ->  Index Scan using post_counters_pkey on post_counters  (cost=0.42..2.64 rows=1 width=14) (actual time=0.022..0.022 rows=1 loops=1)
+         Index Cond: (post_id = 14)
+         Buffers: shared hit=4
+ Planning Time: 0.018 ms
+ Execution Time: 0.048 ms
+(7 rows)
+
+ROLLBACK
+### Q4b ApplyBatch, proposed form: one UPDATE for the whole batch
+BEGIN
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Update on post_counters c  (cost=0.43..53.06 rows=0 width=0) (actual time=0.211..0.211 rows=0 loops=1)
+   Buffers: shared hit=160 dirtied=20
+   ->  Nested Loop  (cost=0.43..53.06 rows=20 width=54) (actual time=0.032..0.059 rows=20 loops=1)
+         Buffers: shared hit=80
+         ->  Function Scan on d  (cost=0.01..0.21 rows=20 width=56) (actual time=0.023..0.026 rows=20 loops=1)
+         ->  Index Scan using post_counters_pkey on post_counters c  (cost=0.42..2.64 rows=1 width=22) (actual time=0.001..0.001 rows=1 loops=20)
+               Index Cond: (post_id = d.post_id)
+               Buffers: shared hit=80
+ Planning:
+   Buffers: shared hit=9
+ Planning Time: 0.085 ms
+ Execution Time: 0.256 ms
+(12 rows)
+
+ROLLBACK
+### Q5 Reconcile, one post (the worker runs this for EVERY post)
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=16.09..16.10 rows=1 width=8) (actual time=1.324..1.325 rows=1 loops=1)
+   Buffers: shared hit=6 read=11
+   I/O Timings: shared read=1.287
+   ->  Index Only Scan using likes_pkey on likes  (cost=0.43..16.06 rows=13 width=0) (actual time=0.015..1.322 rows=12 loops=1)
+         Index Cond: (post_id = 14)
+         Heap Fetches: 13
+         Buffers: shared hit=6 read=11
+         I/O Timings: shared read=1.287
+ Planning Time: 0.024 ms
+ Execution Time: 1.344 ms
+(10 rows)
+
+### Index usage and HOT updates
+    relname    |    indexrelname     | idx_scan |  size   
+---------------+---------------------+----------+---------
+ likes         | likes_pkey          |   207547 | 145 MB
+ likes         | likes_user_post_idx |   638279 | 114 MB
+ post_counters | post_counters_pkey  |  9459801 | 7120 kB
+ posts         | posts_pkey          | 13406464 | 6600 kB
+(4 rows)
+
+    relname    | n_tup_upd | n_tup_hot_upd | hot_pct | n_dead_tup 
+---------------+-----------+---------------+---------+------------
+ post_counters |    526462 |        408072 |    77.5 |        361
+ likes         |         0 |             0 |         |     155742
+(2 rows)
+
+### Top statements (pg_stat_statements)
+ calls  | mean_ms | total_ms | shared_blks_hit | shared_blks_read |                                           query                                            
+--------+---------+----------+-----------------+------------------+--------------------------------------------------------------------------------------------
+ 138299 |   0.370 |  51141.3 |          725880 |             3320 | SELECT post_id FROM post_counters WHERE post_id=$1 FOR UPDATE
+ 129321 |   0.242 |  31351.5 |        10639105 |              392 | SELECT c.post_id,c.likes_count,c.views_count,c.post_id=ANY(ARRAY(SELECT l.post_id FROM lik
+  73022 |   0.248 |  18091.0 |        10704052 |                0 | SELECT count(*) FROM posts WHERE id=ANY($1::bigint[])
+  69150 |   0.078 |   5399.2 |         1078851 |            21816 | INSERT INTO likes(post_id,user_id) VALUES($1,$2) ON CONFLICT DO NOTHING
+ 103758 |   0.030 |   3112.2 |          736973 |                1 | UPDATE post_counters SET likes_count=likes_count+$2 WHERE post_id=$1
+  69149 |   0.023 |   1582.0 |          414030 |             2065 | DELETE FROM likes WHERE post_id=$1 AND user_id=$2
+  50379 |   0.029 |   1459.0 |          504019 |                0 | UPDATE post_counters SET views_count=views_count+$2 WHERE post_id=$1
+  51794 |   0.019 |    999.7 |          310757 |                7 | SELECT $2 FROM ONLY "public"."posts" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE 
+ 138299 |   0.002 |    325.0 |               0 |                0 | BEGIN ISOLATION LEVEL READ COMMITTED READ WRITE
+ 138299 |   0.000 |     32.2 |               0 |                0 | COMMIT
+(10 rows)
+

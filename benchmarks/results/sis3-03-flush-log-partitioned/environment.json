@@ -1,0 +1,25 @@
+{
+  "label": "03-flush-log-partitioned",
+  "arguments": {
+    "label": "03-flush-log-partitioned",
+    "posts": 300000,
+    "operations": "read,views,likes",
+    "concurrency": "50",
+    "protocols": "rest",
+    "runs": 2,
+    "duration": "10s",
+    "warmup": "3s"
+  },
+  "time": 1795807770.138787,
+  "logicalCPUs": 16,
+  "gitHead": "62adcf3e906145ef12a8907985e2079570062b1f",
+  "gitStatus": " M benchmarks/sis3/compose.yaml\n M benchmarks/sis3/explain.sql\n M benchmarks/sis3/run.py\n M benchmarks/sis3/steps/02-partition-likes.sql\n M internal/infrastructure/postgres/counter/repository.go\n?? benchmarks/results/sis3-00-baseline/\n?? benchmarks/results/sis3-01-indexes/\n?? benchmarks/results/sis3-01b-fillfactor-only/\n?? benchmarks/results/sis3-01c-query-rewrite/\n?? benchmarks/results/sis3-02-partition-likes/\n?? benchmarks/results/sis3-03-retention/\n?? benchmarks/sis3/steps/01b-restore-index.sql\n?? benchmarks/sis3/steps/02b-unpartition-likes.sql\n",
+  "settings": "{ \"effective_cache_size\" : \"524288\", \"max_connections\" : \"100\", \"max_wal_size\" : \"1024\", \"random_page_cost\" : \"4\", \"shared_buffers\" : \"16384\", \"work_mem\" : \"4096\" }\n",
+  "tables": "[{\"table\" : \"password_resets\", \"rows\" : 0, \"bytes\" : 32768}, {\"table\" : \"counter_flush_log\", \"rows\" : 0, \"bytes\" : 0}, {\"table\" : \"sessions\", \"rows\" : 0, \"bytes\" : 40960}, {\"table\" : \"counter_flush_log_20261129\", \"rows\" : 0, \"bytes\" : 8192}, {\"table\" : \"counter_flush_log_legacy\", \"rows\" : 1999996, \"bytes\" : 185647104}, {\"table\" : \"post_counters\", \"rows\" : 0, \"bytes\" : 31055872}, {\"table\" : \"counter_flush_log_20261203\", \"rows\" : 0, \"bytes\" : 8192}, {\"table\" : \"counter_flush_log_20261130\", \"rows\" : 0, \"bytes\" : 8192}, {\"table\" : \"counter_flush_log_20261204\", \"rows\" : 0, \"bytes\" : 8192}, {\"table\" : \"users\", \"rows\" : 0, \"bytes\" : 24576}, {\"table\" : \"likes\", \"rows\" : 0, \"bytes\" : 453632000}, {\"table\" : \"counter_flush_log_20261128\", \"rows\" : 0, \"bytes\" : 8192}, {\"table\" : \"counter_flush_log_20261202\", \"rows\" : 1, \"bytes\" : 24576}, {\"table\" : \"user_credentials\", \"rows\" : 0, \"bytes\" : 16384}, {\"table\" : \"posts\", \"rows\" : 0, \"bytes\" : 22454272}, {\"table\" : \"counter_flush_log_20261201\", \"rows\" : 2, \"bytes\" : 24576}, {\"table\" : \"goose_db_version\", \"rows\" : 0, \"bytes\" : 57344}]\n",
+  "apiEnv": {
+    "SIS3_API_DSN": "",
+    "SIS3_REPLICA_DSN": "",
+    "SIS3_MAX_OPEN_CONNS": "",
+    "SIS3_PGBOUNCER_POOL": ""
+  }
+}

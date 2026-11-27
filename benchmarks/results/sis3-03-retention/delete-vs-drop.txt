@@ -1,0 +1,37 @@
+Timing is on.
+### Before: DELETE one day (86400 rows) from the plain table
+Time: 0.470 ms
+BEGIN
+Time: 0.028 ms
+DELETE 86400
+Time: 229.478 ms
+ wal_generated 
+---------------
+ 8653 kB
+(1 row)
+
+Time: 0.281 ms
+ROLLBACK
+Time: 0.040 ms
+Timing is on.
+### After: one day of UUIDv7 batches lands in its own partition, retention = DROP
+INSERT 0 86400
+Time: 252.716 ms
+         partition          |  count  
+----------------------------+---------
+ counter_flush_log_legacy   | 1999996
+ counter_flush_log_20261127 |   86402
+ counter_flush_log_20261201 |       2
+ counter_flush_log_20261202 |       1
+(4 rows)
+
+Time: 85.446 ms
+Time: 0.348 ms
+DROP TABLE
+Time: 4.567 ms
+ wal_generated 
+---------------
+ 3008 bytes
+(1 row)
+
+Time: 0.149 ms

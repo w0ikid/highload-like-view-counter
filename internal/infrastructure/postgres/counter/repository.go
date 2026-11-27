@@ -73,7 +73,11 @@ func (r *Repository) RequirePosts(ctx context.Context, ids []int64) error {
 	return nil
 }
 func (r *Repository) GetCounters(ctx context.Context, userID int64, ids []int64) ([]domain.Counter, error) {
-	rows, err := r.reader.QueryContext(ctx, `SELECT c.post_id,c.likes_count,c.views_count,EXISTS(SELECT 1 FROM likes l WHERE l.post_id=c.post_id AND l.user_id=$2) FROM post_counters c WHERE c.post_id=ANY($1::bigint[])`, pq.Array(ids), userID)
+	// liked_by_me is one uncorrelated scan of likes_user_post_idx bounded by
+	// (user_id, post_id = ANY(ids)): at most len(ids) index entries, however
+	// many likes the user has. A correlated EXISTS made the planner choose
+	// between 20 PK probes and hashing ALL of the user's likes (SIS3 step 1c).
+	rows, err := r.reader.QueryContext(ctx, `SELECT c.post_id,c.likes_count,c.views_count,c.post_id=ANY(ARRAY(SELECT l.post_id FROM likes l WHERE l.user_id=$2 AND l.post_id=ANY($1::bigint[]))) FROM post_counters c WHERE c.post_id=ANY($1::bigint[])`, pq.Array(ids), userID)
 	if err != nil {
 		return nil, postgres.MapError(err)
 	}

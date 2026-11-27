@@ -9,10 +9,16 @@ FROM (SELECT DISTINCT (random() * (:posts - 1))::bigint + 1 AS id FROM generate_
 SELECT post_id AS one FROM likes LIMIT 1 \gset
 \echo ids = :ids
 
-\echo '### Q1 GetCounters (read, 20 posts, liked_by_me for user 1)'
+\echo '### Q1 GetCounters, original EXISTS form (read, 20 posts, liked_by_me for user 1)'
 EXPLAIN (ANALYZE, BUFFERS, SETTINGS)
 SELECT c.post_id, c.likes_count, c.views_count,
        EXISTS(SELECT 1 FROM likes l WHERE l.post_id = c.post_id AND l.user_id = 1)
+FROM post_counters c WHERE c.post_id = ANY(:'ids'::bigint[]);
+
+\echo '### Q1b GetCounters, rewritten (step 1c): one bounded scan of the user index'
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT c.post_id, c.likes_count, c.views_count,
+       c.post_id = ANY(ARRAY(SELECT l.post_id FROM likes l WHERE l.user_id = 1 AND l.post_id = ANY(:'ids'::bigint[])))
 FROM post_counters c WHERE c.post_id = ANY(:'ids'::bigint[]);
 
 \echo '### Q2 RequirePosts (every views request)'

@@ -1,0 +1,25 @@
+{
+  "label": "02-partition-likes",
+  "arguments": {
+    "label": "02-partition-likes",
+    "posts": 300000,
+    "operations": "read,views,likes",
+    "concurrency": "50",
+    "protocols": "rest",
+    "runs": 2,
+    "duration": "10s",
+    "warmup": "3s"
+  },
+  "time": 1795807583.6006613,
+  "logicalCPUs": 16,
+  "gitHead": "62adcf3e906145ef12a8907985e2079570062b1f",
+  "gitStatus": " M benchmarks/sis3/compose.yaml\n M benchmarks/sis3/explain.sql\n M benchmarks/sis3/run.py\n M benchmarks/sis3/steps/02-partition-likes.sql\n M internal/infrastructure/postgres/counter/repository.go\n?? benchmarks/results/sis3-00-baseline/\n?? benchmarks/results/sis3-01-indexes/\n?? benchmarks/results/sis3-01b-fillfactor-only/\n?? benchmarks/results/sis3-01c-query-rewrite/\n?? benchmarks/sis3/steps/01b-restore-index.sql\n",
+  "settings": "{ \"effective_cache_size\" : \"524288\", \"max_connections\" : \"100\", \"max_wal_size\" : \"1024\", \"random_page_cost\" : \"4\", \"shared_buffers\" : \"16384\", \"work_mem\" : \"4096\" }\n",
+  "tables": "[{\"table\" : \"password_resets\", \"rows\" : 0, \"bytes\" : 32768}, {\"table\" : \"likes_p0\", \"rows\" : 0, \"bytes\" : 29507584}, {\"table\" : \"sessions\", \"rows\" : 0, \"bytes\" : 40960}, {\"table\" : \"likes_p13\", \"rows\" : 0, \"bytes\" : 29270016}, {\"table\" : \"counter_flush_log\", \"rows\" : 0, \"bytes\" : 185663488}, {\"table\" : \"likes_p8\", \"rows\" : 0, \"bytes\" : 28835840}, {\"table\" : \"likes_p11\", \"rows\" : 0, \"bytes\" : 28901376}, {\"table\" : \"likes_p10\", \"rows\" : 0, \"bytes\" : 29351936}, {\"table\" : \"likes_p5\", \"rows\" : 0, \"bytes\" : 28467200}, {\"table\" : \"likes_p15\", \"rows\" : 0, \"bytes\" : 29540352}, {\"table\" : \"post_counters\", \"rows\" : 0, \"bytes\" : 31023104}, {\"table\" : \"likes_p1\", \"rows\" : 0, \"bytes\" : 29335552}, {\"table\" : \"likes_p7\", \"rows\" : 0, \"bytes\" : 29155328}, {\"table\" : \"users\", \"rows\" : 0, \"bytes\" : 24576}, {\"table\" : \"likes_p3\", \"rows\" : 0, \"bytes\" : 29032448}, {\"table\" : \"likes_p9\", \"rows\" : 0, \"bytes\" : 29564928}, {\"table\" : \"user_credentials\", \"rows\" : 0, \"bytes\" : 16384}, {\"table\" : \"posts\", \"rows\" : 0, \"bytes\" : 22454272}, {\"table\" : \"likes_p4\", \"rows\" : 0, \"bytes\" : 28983296}, {\"table\" : \"likes_p6\", \"rows\" : 0, \"bytes\" : 28614656}, {\"table\" : \"likes\", \"rows\" : 0, \"bytes\" : 0}, {\"table\" : \"likes_p14\", \"rows\" : 0, \"bytes\" : 28966912}, {\"table\" : \"likes_p12\", \"rows\" : 0, \"bytes\" : 29081600}, {\"table\" : \"likes_p2\", \"rows\" : 0, \"bytes\" : 28909568}, {\"table\" : \"goose_db_version\", \"rows\" : 0, \"bytes\" : 57344}]\n",
+  "apiEnv": {
+    "SIS3_API_DSN": "",
+    "SIS3_REPLICA_DSN": "",
+    "SIS3_MAX_OPEN_CONNS": "",
+    "SIS3_PGBOUNCER_POOL": ""
+  }
+}

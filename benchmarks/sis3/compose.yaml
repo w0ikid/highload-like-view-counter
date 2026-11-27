@@ -38,6 +38,8 @@ services:
     user: postgres
     environment: {PGPASSWORD: bench_local}
     entrypoint: [sh, /sis3/replica.sh]
+    # Same settings as steps/05-config.sql, so step 6 compares like with like.
+    command: [-c, shared_buffers=512MB, -c, effective_cache_size=1536MB, -c, random_page_cost=1.1, -c, work_mem=16MB]
     cpus: 2
     mem_limit: 2g
     shm_size: 256m
@@ -99,6 +101,7 @@ services:
   worker:
     <<: *app
     entrypoint: [/app/worker]
+    restart: on-failure  # loses its advisory-lock connection when postgres restarts
     environment:
       <<: *env
       # The worker holds a session-level advisory lock, so it must talk to

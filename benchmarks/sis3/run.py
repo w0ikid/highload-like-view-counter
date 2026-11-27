@@ -53,6 +53,31 @@ def replication_lag():
     return json.loads(out)
 
 
+def cpu_stat(service):
+    """cgroup v2 CPU counters; throttling shows when a container hits its cpus quota."""
+    result = subprocess.run(['docker', 'exec', f'{PROJECT}-{service}-1', 'cat', '/sys/fs/cgroup/cpu.stat'],
+                            text=True, capture_output=True)
+    if result.returncode != 0:
+        return None
+    return {k: int(v) for k, v in (line.split() for line in result.stdout.splitlines())}
+
+
+THROTTLE_SERVICES = ('api', 'postgres', 'postgres-replica', 'pgbouncer')
+
+
+def throttle_delta(before, after):
+    out = {}
+    for service in THROTTLE_SERVICES:
+        b, e = before.get(service), after.get(service)
+        if b and e:
+            periods = e['nr_periods'] - b['nr_periods']
+            throttled = e['nr_throttled'] - b['nr_throttled']
+            out[service] = {'periods': periods, 'throttled': throttled,
+                            'throttledPct': round(100 * throttled / periods, 1) if periods else 0.0,
+                            'cpuSeconds': round((e['usage_usec'] - b['usage_usec']) / 1e6, 2)}
+    return out
+
+
 def cmd_up(a):
     run(compose(a.profile) + ['up', '--build', '-d'])
 
@@ -97,16 +122,19 @@ def cmd_measure(a):
                     address = 'http://localhost:28080' if protocol == 'rest' else 'localhost:29090'
                     cmd = [binary, '-protocol', protocol, '-address', address, '-op', op, '-posts', str(a.posts),
                            '-concurrency', str(concurrency), '-duration', a.duration, '-warmup', a.warmup, '-retries', '0']
+                    before = {svc: cpu_stat(svc) for svc in THROTTLE_SERVICES}
                     result = run(cmd, capture_output=True)
+                    after = {svc: cpu_stat(svc) for svc in THROTTLE_SERVICES}
                     with gzip.open(out / f'{label}.json.gz', 'wt') as stream:
                         stream.write(result.stdout)
                     data = json.loads(result.stdout)
                     data.pop('samples', None)
-                    data.update({'run': r, 'command': cmd, 'replication': replication_lag()})
+                    data.update({'run': r, 'command': cmd, 'replication': replication_lag(), 'cpu': throttle_delta(before, after)})
                     summaries.append(data)
                     (out / 'summary.json').write_text(json.dumps(summaries, indent=2))
                     print(label, 'RPS', round(data['rps']), 'p50', round(data['p50ms'], 2), 'p95', round(data['p95ms'], 2),
-                          'p99', round(data['p99ms'], 2), 'errors', data['errors'], flush=True)
+                          'p99', round(data['p99ms'], 2), 'errors', data['errors'],
+                          'pg throttled %', data['cpu'].get('postgres', {}).get('throttledPct'), flush=True)
     # Same plans after load, plus pg_stat_statements / HOT counters of the run.
     (out / 'plans-after-load.txt').write_text(psql(HERE / 'explain.sql', variables=[f'posts={a.posts}']))
     print('Results:', out)

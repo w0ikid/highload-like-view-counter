@@ -1,0 +1,13 @@
+{
+  "probes": 30,
+  "p50ms": 78.03504999901634,
+  "maxms": 92.05263199692126,
+  "pg_stat_replication": [
+    {
+      "app": "walreceiver",
+      "state": "streaming",
+      "replay_lag": "00:00:00.000405",
+      "lag_bytes": 0
+    }
+  ]
+}
