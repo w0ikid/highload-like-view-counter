@@ -15,12 +15,12 @@ type Config struct {
 	ViewTTL, FlushInterval, ReconcileInterval, WorkerBudget        time.Duration
 	JWTSecret, SMTPAddr, MailFrom, PasswordResetURL                string
 	AccessTTL, RefreshTTL, ResetTTL, AuthTimeout, SMTPTimeout      time.Duration
-	HTTPAddr, PostgresDSN, RedisAddr                               string
+	HTTPAddr, PostgresDSN, PostgresReplicaDSN, RedisAddr           string
 	RequestTimeout, PostgresTimeout, RedisTimeout, ShutdownTimeout time.Duration
 }
 
 func NewConfig() (Config, error) {
-	c := Config{HTTPAddr: env("HTTP_ADDR", ":8080"), PostgresDSN: os.Getenv("POSTGRES_DSN"), RedisAddr: env("REDIS_ADDR", "localhost:6379")}
+	c := Config{HTTPAddr: env("HTTP_ADDR", ":8080"), PostgresDSN: os.Getenv("POSTGRES_DSN"), PostgresReplicaDSN: os.Getenv("POSTGRES_REPLICA_DSN"), RedisAddr: env("REDIS_ADDR", "localhost:6379")}
 	c.GRPCAddr = env("GRPC_ADDR", ":9090")
 	c.CounterAuthMode = env("COUNTER_AUTH_MODE", "bearer")
 	if c.CounterAuthMode != "test" && c.CounterAuthMode != "bearer" {

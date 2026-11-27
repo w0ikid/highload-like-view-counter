@@ -1,0 +1,115 @@
+# SIS3 database-tuning bench. Disposable: never points at application data.
+# Differences from the SIS2 bench: real volume instead of tmpfs (the data set is
+# ~1-2 GB), pg_stat_statements, a streaming replica and PgBouncer (profiles).
+name: counters-sis3-bench
+x-app: &app
+  image: counters-sis3-bench:local
+  build:
+    context: ../..
+x-env: &env
+  POSTGRES_DSN: postgres://bench:bench_local@postgres:5432/counters_bench?sslmode=disable
+  REDIS_ADDR: redis:6379
+  JWT_SECRET: benchmark-local-secret-not-for-production-32
+  COUNTER_AUTH_MODE: test
+  REDIS_NAMESPACE: bench
+  VIEW_TTL: 5s
+  POSTGRES_TIMEOUT: 500ms
+  REDIS_TIMEOUT: 100ms
+  REQUEST_TIMEOUT: 1s
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment: {POSTGRES_DB: counters_bench, POSTGRES_USER: bench, POSTGRES_PASSWORD: bench_local}
+    # Baseline keeps PostgreSQL defaults; only observability is switched on.
+    # Tuning is applied later by steps/05-config.sql (ALTER SYSTEM + restart).
+    command: [postgres, -c, shared_preload_libraries=pg_stat_statements, -c, track_io_timing=on, -c, pg_stat_statements.track=all]
+    cpus: 2
+    mem_limit: 2g
+    shm_size: 256m
+    volumes: [pg_data:/var/lib/postgresql/data, ./init-primary.sh:/docker-entrypoint-initdb.d/10-sis3.sh:ro]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U bench -d counters_bench]
+      interval: 1s
+      timeout: 1s
+      retries: 60
+  postgres-replica:
+    image: postgres:17-alpine
+    profiles: [replica]
+    user: postgres
+    environment: {PGPASSWORD: bench_local}
+    entrypoint: [sh, /sis3/replica.sh]
+    cpus: 2
+    mem_limit: 2g
+    shm_size: 256m
+    volumes: [replica_data:/var/lib/postgresql/data, ./replica.sh:/sis3/replica.sh:ro]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U bench -d counters_bench]
+      interval: 1s
+      timeout: 1s
+      retries: 300
+  pgbouncer:
+    # Pin a digest before the final run so the report is reproducible.
+    image: edoburu/pgbouncer:latest
+    profiles: [pgbouncer]
+    environment:
+      DATABASE_URL: postgres://bench:bench_local@postgres:5432/counters_bench
+      POOL_MODE: transaction
+      AUTH_TYPE: scram-sha-256
+      DEFAULT_POOL_SIZE: ${SIS3_PGBOUNCER_POOL:-20}
+      MAX_CLIENT_CONN: 1000
+    cpus: 1
+    mem_limit: 128m
+    depends_on:
+      postgres: {condition: service_healthy}
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --appendonly, 'no', --maxmemory, 768mb, --maxmemory-policy, noeviction]
+    cpus: 1
+    mem_limit: 1g
+    tmpfs: [/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 1s
+      timeout: 1s
+      retries: 30
+  migrate:
+    <<: *app
+    entrypoint: [/app/migrate]
+    command: [up]
+    environment: *env
+    depends_on:
+      postgres: {condition: service_healthy}
+  api:
+    <<: *app
+    environment:
+      <<: *env
+      # Step 4 points the API at PgBouncer, step 5 adds the replica.
+      POSTGRES_DSN: ${SIS3_API_DSN:-postgres://bench:bench_local@postgres:5432/counters_bench?sslmode=disable}
+      POSTGRES_REPLICA_DSN: ${SIS3_REPLICA_DSN:-}
+      POSTGRES_MAX_OPEN_CONNS: ${SIS3_MAX_OPEN_CONNS:-20}
+      POSTGRES_MAX_IDLE_CONNS: ${SIS3_MAX_IDLE_CONNS:-10}
+    ports: ['127.0.0.1:28080:8080', '127.0.0.1:29090:9090']
+    cpus: 2
+    mem_limit: 512m
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+  worker:
+    <<: *app
+    entrypoint: [/app/worker]
+    environment:
+      <<: *env
+      # The worker holds a session-level advisory lock, so it must talk to
+      # PostgreSQL directly; PgBouncer transaction pooling would break it.
+      # Reconcile walks every post; with 1M posts it is kept out of the window.
+      RECONCILE_INTERVAL: ${SIS3_RECONCILE_INTERVAL:-24h}
+    cpus: 1
+    mem_limit: 256m
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+volumes:
+  pg_data:
+  replica_data:

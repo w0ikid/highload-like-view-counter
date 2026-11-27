@@ -24,6 +24,7 @@ type Deps struct {
 	Worker   *worker.Worker
 	Auth     *auth.Service
 	DB       *sqlx.DB
+	Replica  *sqlx.DB // nil unless POSTGRES_REPLICA_DSN is set
 	Redis    *goredis.Client
 }
 
@@ -37,13 +38,28 @@ func NewDeps(c Config) (*Deps, error) {
 		auth.Config{RefreshTTL: c.RefreshTTL, ResetTTL: c.ResetTTL, DBTimeout: c.PostgresTimeout})
 	redis := redisstore.New(c.RedisAddr, c.RedisTimeout)
 	views := redisstore.NewViews(redis, c.RedisNamespace, c.ViewTTL)
+	var replica *sqlx.DB
+	if c.PostgresReplicaDSN != "" {
+		if replica, err = postgres.Open(c.PostgresReplicaDSN); err != nil {
+			_ = db.Close()
+			return nil, err
+		}
+	}
+	// The worker keeps the primary-only repository: it writes and reconciles.
 	repo := counterrepo.New(db)
-	return &Deps{DB: db, Redis: redis, Auth: service,
-		Counters: counters.New(repo, views, c.PostgresTimeout, c.RedisTimeout),
+	reads := counterrepo.New(db).WithReader(replica)
+	return &Deps{DB: db, Replica: replica, Redis: redis, Auth: service,
+		Counters: counters.New(reads, views, c.PostgresTimeout, c.RedisTimeout),
 		Worker:   &worker.Worker{DB: db, Store: views, Repo: repo, FlushInterval: c.FlushInterval, ReconcileInterval: c.ReconcileInterval, Budget: c.WorkerBudget, PostgresTimeout: c.PostgresTimeout, RedisTimeout: c.RedisTimeout}}, nil
 }
 
-func (d *Deps) Close() { _ = d.Redis.Close(); _ = d.DB.Close() }
+func (d *Deps) Close() {
+	_ = d.Redis.Close()
+	_ = d.DB.Close()
+	if d.Replica != nil {
+		_ = d.Replica.Close()
+	}
+}
 
 func (d *Deps) Ready(ctx context.Context, c Config) error {
 	pgCtx, cancel := context.WithTimeout(ctx, c.PostgresTimeout)

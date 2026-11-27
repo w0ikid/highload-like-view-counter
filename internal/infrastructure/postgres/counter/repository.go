@@ -12,9 +12,20 @@ import (
 	"highload-counters/internal/infrastructure/postgres"
 )
 
-type Repository struct{ db *sqlx.DB }
+// Repository writes to the primary. Reads that tolerate replication lag
+// (GetCounters, RequirePosts) go to reader, which is the primary unless a
+// replica is configured with WithReader.
+type Repository struct{ db, reader *sqlx.DB }
 
-func New(db *sqlx.DB) *Repository { return &Repository{db} }
+func New(db *sqlx.DB) *Repository { return &Repository{db: db, reader: db} }
+
+// WithReader routes lag-tolerant reads to a read replica.
+func (r *Repository) WithReader(reader *sqlx.DB) *Repository {
+	if reader != nil {
+		r.reader = reader
+	}
+	return r
+}
 func (r *Repository) SetLike(ctx context.Context, userID, postID int64, liked bool) error {
 	tx, err := r.db.BeginTxx(ctx, &sql.TxOptions{Isolation: sql.LevelReadCommitted})
 	if err != nil {
@@ -52,7 +63,7 @@ func (r *Repository) SetLike(ctx context.Context, userID, postID int64, liked bo
 }
 func (r *Repository) RequirePosts(ctx context.Context, ids []int64) error {
 	var n int
-	err := r.db.QueryRowContext(ctx, `SELECT count(*) FROM posts WHERE id=ANY($1::bigint[])`, pq.Array(ids)).Scan(&n)
+	err := r.reader.QueryRowContext(ctx, `SELECT count(*) FROM posts WHERE id=ANY($1::bigint[])`, pq.Array(ids)).Scan(&n)
 	if err != nil {
 		return postgres.MapError(err)
 	}
@@ -62,7 +73,7 @@ func (r *Repository) RequirePosts(ctx context.Context, ids []int64) error {
 	return nil
 }
 func (r *Repository) GetCounters(ctx context.Context, userID int64, ids []int64) ([]domain.Counter, error) {
-	rows, err := r.db.QueryContext(ctx, `SELECT c.post_id,c.likes_count,c.views_count,EXISTS(SELECT 1 FROM likes l WHERE l.post_id=c.post_id AND l.user_id=$2) FROM post_counters c WHERE c.post_id=ANY($1::bigint[])`, pq.Array(ids), userID)
+	rows, err := r.reader.QueryContext(ctx, `SELECT c.post_id,c.likes_count,c.views_count,EXISTS(SELECT 1 FROM likes l WHERE l.post_id=c.post_id AND l.user_id=$2) FROM post_counters c WHERE c.post_id=ANY($1::bigint[])`, pq.Array(ids), userID)
 	if err != nil {
 		return nil, postgres.MapError(err)
 	}

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"math/rand/v2"
 	"os"
 	"runtime"
 	"sort"
@@ -34,11 +35,12 @@ func run() error {
 	budget := flag.Duration("budget", 2*time.Second, "total per-call budget")
 	retries := flag.Int("retries", 0, "additional attempts: 0..2; leave zero for protocol comparison")
 	payload := flag.Bool("payload", false, "print JSON and Protobuf body sizes only")
+	posts := flag.Int64("posts", 0, "0 keeps the SIS2 fixed post set; N>0 spreads read/views/likes over random posts 1..N (SIS3)")
 	flag.Parse()
 	if *payload {
 		return payloads()
 	}
-	if *concurrency < 1 || *duration <= 0 || *warmup < 0 {
+	if *concurrency < 1 || *duration <= 0 || *warmup < 0 || *posts < 0 || (*posts > 0 && *posts < 20) {
 		return fmt.Errorf("invalid benchmark parameters")
 	}
 	switch *op {
@@ -58,11 +60,28 @@ func run() error {
 	for i := range ids {
 		ids[i] = int64(i + 1)
 	}
+	// randomIDs returns 20 distinct posts; the API rejects duplicate IDs.
+	randomIDs := func() []int64 {
+		out := make([]int64, 0, 20)
+		seen := make(map[int64]bool, 20)
+		for len(out) < 20 {
+			id := rand.Int64N(*posts) + 1
+			if !seen[id] {
+				seen[id] = true
+				out = append(out, id)
+			}
+		}
+		return out
+	}
 	var sequence atomic.Int64
 	call := func(ctx context.Context) error {
 		n := sequence.Add(1)
 		switch *op {
 		case "read":
+			if *posts > 0 {
+				_, err := client.Counters(ctx, 1, randomIDs())
+				return err
+			}
 			_, err := client.Counters(ctx, 1, ids)
 			return err
 		case "views", "duplicates":
@@ -72,12 +91,20 @@ func run() error {
 				if *op == "duplicates" {
 					viewer = int64(i + 1)
 				}
-				events[i] = &pb.ViewEvent{PostId: int64(i%20 + 1), ViewerId: viewer}
+				post := int64(i%20 + 1)
+				if *posts > 0 && *op == "views" {
+					post = rand.Int64N(*posts) + 1
+				}
+				events[i] = &pb.ViewEvent{PostId: post, ViewerId: viewer}
 			}
 			_, err := client.Views(ctx, 1, events)
 			return err
 		default:
 			post := (n/2)%100 + 1
+			if *posts > 0 {
+				// Both calls of a like/unlike pair (same n/2) must hit the same post.
+				post = int64(uint64(n/2)*2654435761%uint64(*posts)) + 1
+			}
 			if *op == "hot" {
 				post = 1
 			}
