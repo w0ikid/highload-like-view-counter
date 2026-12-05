@@ -1,0 +1,73 @@
+t=   0s replicas=2/2 cpu=0% lag=20 hits=0 miss=9 fallback=0
+t=   7s replicas=2/2 cpu=0% lag=45 hits=58 miss=444 fallback=0
+t=  14s replicas=2/2 cpu=0% lag=91 hits=208 miss=1056 fallback=0
+t=  21s replicas=2/2 cpu=0% lag=48 hits=429 miss=1857 fallback=0
+t=  28s replicas=2/2 cpu=0% lag=100 hits=761 miss=2800 fallback=0
+t=  36s replicas=2/2 cpu=6% lag=200 hits=1265 miss=4058 fallback=0
+t=  43s replicas=2/2 cpu=6% lag=148 hits=1933 miss=5236 fallback=0
+t=  50s replicas=2/2 cpu=13% lag=0 hits=2843 miss=6391 fallback=0
+t=  57s replicas=2/2 cpu=13% lag=48 hits=4144 miss=7519 fallback=0
+t=  64s replicas=2/2 cpu=24% lag=155 hits=5701 miss=8668 fallback=0
+t=  71s replicas=2/2 cpu=24% lag=340 hits=7529 miss=9780 fallback=0
+t=  78s replicas=2/2 cpu=24% lag=229 hits=9658 miss=10962 fallback=0
+t=  85s replicas=2/2 cpu=24% lag=271 hits=12057 miss=12133 fallback=0
+t=  92s replicas=2/2 cpu=28% lag=468 hits=14732 miss=13359 fallback=0
+t=  99s replicas=2/2 cpu=28% lag=200 hits=17705 miss=14633 fallback=0
+t= 107s replicas=2/2 cpu=31% lag=374 hits=21132 miss=15942 fallback=0
+t= 114s replicas=2/2 cpu=31% lag=383 hits=24779 miss=17270 fallback=0
+t= 121s replicas=2/2 cpu=41% lag=220 hits=28699 miss=18569 fallback=0
+t= 128s replicas=2/2 cpu=41% lag=280 hits=33192 miss=19964 fallback=0
+t= 136s replicas=2/2 cpu=46% lag=396 hits=37768 miss=21327 fallback=0
+t= 143s replicas=2/2 cpu=46% lag=636 hits=42800 miss=22717 fallback=0
+t= 150s replicas=2/2 cpu=51% lag=732 hits=48066 miss=24100 fallback=0
+t= 157s replicas=2/2 cpu=51% lag=582 hits=53512 miss=25437 fallback=0
+t= 164s replicas=2/2 cpu=52% lag=602 hits=59386 miss=26818 fallback=0
+t= 172s replicas=2/2 cpu=52% lag=647 hits=65637 miss=28231 fallback=0
+t= 179s replicas=2/2 cpu=51% lag=440 hits=72058 miss=29610 fallback=0
+t= 186s replicas=2/2 cpu=51% lag=309 hits=78964 miss=31067 fallback=0
+t= 193s replicas=2/2 cpu=54% lag=391 hits=86127 miss=32469 fallback=0
+t= 201s replicas=2/2 cpu=54% lag=891 hits=93794 miss=33916 fallback=0
+t= 208s replicas=2/2 cpu=54% lag=809 hits=101479 miss=35307 fallback=0
+t= 215s replicas=2/2 cpu=58% lag=869 hits=109571 miss=36715 fallback=0
+t= 222s replicas=2/2 cpu=58% lag=738 hits=118043 miss=38111 fallback=0
+t= 230s replicas=2/2 cpu=63% lag=669 hits=126823 miss=39518 fallback=0
+t= 237s replicas=2/2 cpu=63% lag=120 hits=136116 miss=40996 fallback=0
+t= 244s replicas=2/2 cpu=68% lag=1045 hits=145342 miss=42395 fallback=0
+t= 251s replicas=2/2 cpu=68% lag=1020 hits=154674 miss=43794 fallback=0
+t= 258s replicas=2/2 cpu=68% lag=0 hits=164023 miss=45213 fallback=0
+t= 265s replicas=2/2 cpu=68% lag=1180 hits=168894 miss=49859 fallback=0
+t= 273s replicas=2/2 cpu=69% lag=0 hits=175212 miss=53704 fallback=0
+t= 280s replicas=2/2 cpu=69% lag=0 hits=175212 miss=62135 fallback=0
+t= 287s replicas=2/2 cpu=71% lag=0 hits=175214 miss=70462 fallback=0
+t= 294s replicas=2/2 cpu=71% lag=0 hits=175214 miss=78800 fallback=0
+t= 300s replicas=2/2 cpu=58% lag=0 hits=175214 miss=87088 fallback=0
+t= 307s replicas=2/2 cpu=58% lag=0 hits=175214 miss=95426 fallback=0
+t= 314s replicas=2/2 cpu=53% lag=0 hits=175214 miss=103535 fallback=0
+t= 321s replicas=2/2 cpu=53% lag=0 hits=175250 miss=111818 fallback=0
+t= 328s replicas=2/2 cpu=53% lag=0 hits=175250 miss=119997 fallback=0
+t= 335s replicas=2/2 cpu=52% lag=0 hits=175250 miss=128284 fallback=0
+t= 342s replicas=2/2 cpu=52% lag=0 hits=175250 miss=136441 fallback=0
+t= 349s replicas=2/2 cpu=53% lag=0 hits=175250 miss=144690 fallback=0
+t= 356s replicas=2/2 cpu=53% lag=0 hits=175250 miss=152958 fallback=0
+t= 362s replicas=2/2 cpu=49% lag=0 hits=175250 miss=161206 fallback=0
+t= 369s replicas=2/2 cpu=49% lag=0 hits=175250 miss=168745 fallback=0
+t= 376s replicas=2/2 cpu=49% lag=0 hits=175302 miss=175262 fallback=0
+t= 383s replicas=2/2 cpu=49% lag=0 hits=175302 miss=180883 fallback=0
+t= 390s replicas=2/2 cpu=49% lag=0 hits=175302 miss=185646 fallback=0
+t= 397s replicas=2/2 cpu=49% lag=0 hits=175302 miss=189440 fallback=0
+t= 404s replicas=2/2 cpu=47% lag=0 hits=175302 miss=192186 fallback=0
+t= 411s replicas=2/2 cpu=47% lag=0 hits=175302 miss=194088 fallback=0
+t= 418s replicas=2/2 cpu=47% lag=0 hits=175302 miss=195111 fallback=0
+t= 425s replicas=2/2 cpu=30% lag=0 hits=175302 miss=195230 fallback=0
+t= 432s replicas=2/2 cpu=30% lag=0 hits=175302 miss=195230 fallback=0
+t= 438s replicas=2/2 cpu=16% lag=0 hits=175302 miss=195230 fallback=0
+t= 445s replicas=2/2 cpu=16% lag=0 hits=175302 miss=195230 fallback=0
+t= 452s replicas=2/2 cpu=2% lag=0 hits=175302 miss=195230 fallback=0
+t= 459s replicas=2/2 cpu=2% lag=0 hits=175302 miss=195230 fallback=0
+Traceback (most recent call last):
+  File "/home/danialibrashov/study/highload-like-view-counter/benchmarks/sis4/run.py", line 176, in <module>
+    main()
+  File "/home/danialibrashov/study/highload-like-view-counter/benchmarks/sis4/run.py", line 170, in main
+    print(op, {k: round(v, 2) for k, v in d.items()}, "failed", fl.get("value"))
+                  ^^^^^^^^^^^
+TypeError: type dict doesn't define __round__ method

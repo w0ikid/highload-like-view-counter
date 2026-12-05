@@ -1,0 +1,3786 @@
+[
+ {
+  "t": 0,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 0,
+  "lag": 17,
+  "top": {
+   "api-5f578fcc59-2bq9k": {
+    "cpu_m": 1,
+    "mem_mi": 12
+   },
+   "api-5f578fcc59-c9hr2": {
+    "cpu_m": 1,
+    "mem_mi": 10
+   },
+   "kafka-0": {
+    "cpu_m": 15,
+    "mem_mi": 428
+   },
+   "postgres-0": {
+    "cpu_m": 114,
+    "mem_mi": 75
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 17,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 175304,
+   "cache_misses": 195234,
+   "cache_errors": 332067,
+   "kafka_published_events": 887842,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 40,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 7,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": null,
+  "lag": 102,
+  "top": {
+   "kafka-0": {
+    "cpu_m": 15,
+    "mem_mi": 428
+   },
+   "postgres-0": {
+    "cpu_m": 114,
+    "mem_mi": 75
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 17,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 282,
+   "cache_misses": 474,
+   "cache_errors": 0,
+   "kafka_published_events": 3200,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3220,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 14,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": null,
+  "lag": 120,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 21,
+    "mem_mi": 10
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 27,
+    "mem_mi": 10
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 10,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 9,
+    "mem_mi": 5
+   },
+   "kafka-0": {
+    "cpu_m": 98,
+    "mem_mi": 429
+   },
+   "postgres-0": {
+    "cpu_m": 20,
+    "mem_mi": 43
+   },
+   "redis-0": {
+    "cpu_m": 92,
+    "mem_mi": 105
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 1041,
+   "cache_misses": 1277,
+   "cache_errors": 0,
+   "kafka_published_events": 9080,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 9080,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 21,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": null,
+  "lag": 127,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 21,
+    "mem_mi": 10
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 27,
+    "mem_mi": 10
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 10,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 9,
+    "mem_mi": 5
+   },
+   "kafka-0": {
+    "cpu_m": 98,
+    "mem_mi": 429
+   },
+   "postgres-0": {
+    "cpu_m": 20,
+    "mem_mi": 43
+   },
+   "redis-0": {
+    "cpu_m": 92,
+    "mem_mi": 105
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 2346,
+   "cache_misses": 2284,
+   "cache_errors": 0,
+   "kafka_published_events": 17580,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 17482,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 28,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": null,
+  "lag": 97,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 53,
+    "mem_mi": 11
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 48,
+    "mem_mi": 10
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 10,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 9,
+    "mem_mi": 5
+   },
+   "k6-62nvg": {
+    "cpu_m": 90,
+    "mem_mi": 70
+   },
+   "kafka-0": {
+    "cpu_m": 98,
+    "mem_mi": 429
+   },
+   "postgres-0": {
+    "cpu_m": 68,
+    "mem_mi": 44
+   },
+   "redis-0": {
+    "cpu_m": 26,
+    "mem_mi": 100
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 4271,
+   "cache_misses": 3426,
+   "cache_errors": 0,
+   "kafka_published_events": 29960,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 29880,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 35,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 20,
+  "lag": 300,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 53,
+    "mem_mi": 11
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 48,
+    "mem_mi": 10
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 10,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 9,
+    "mem_mi": 5
+   },
+   "k6-62nvg": {
+    "cpu_m": 90,
+    "mem_mi": 70
+   },
+   "kafka-0": {
+    "cpu_m": 98,
+    "mem_mi": 429
+   },
+   "postgres-0": {
+    "cpu_m": 68,
+    "mem_mi": 44
+   },
+   "redis-0": {
+    "cpu_m": 26,
+    "mem_mi": 100
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 6896,
+   "cache_misses": 4642,
+   "cache_errors": 0,
+   "kafka_published_events": 44500,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 44380,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 42,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 20,
+  "lag": 562,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 75,
+    "mem_mi": 11
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 66,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 13,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 13,
+    "mem_mi": 7
+   },
+   "k6-62nvg": {
+    "cpu_m": 127,
+    "mem_mi": 73
+   },
+   "kafka-0": {
+    "cpu_m": 300,
+    "mem_mi": 497
+   },
+   "postgres-0": {
+    "cpu_m": 76,
+    "mem_mi": 44
+   },
+   "redis-0": {
+    "cpu_m": 29,
+    "mem_mi": 102
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 10250,
+   "cache_misses": 5933,
+   "cache_errors": 0,
+   "kafka_published_events": 62920,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 63220,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 49,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 28,
+  "lag": 600,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 75,
+    "mem_mi": 11
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 66,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 13,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 13,
+    "mem_mi": 7
+   },
+   "k6-62nvg": {
+    "cpu_m": 127,
+    "mem_mi": 73
+   },
+   "kafka-0": {
+    "cpu_m": 300,
+    "mem_mi": 497
+   },
+   "postgres-0": {
+    "cpu_m": 76,
+    "mem_mi": 44
+   },
+   "redis-0": {
+    "cpu_m": 29,
+    "mem_mi": 102
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 14352,
+   "cache_misses": 7251,
+   "cache_errors": 0,
+   "kafka_published_events": 84040,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 84140,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 56,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 28,
+  "lag": 560,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 104,
+    "mem_mi": 12
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 96,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 18,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 19,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 171,
+    "mem_mi": 74
+   },
+   "kafka-0": {
+    "cpu_m": 321,
+    "mem_mi": 437
+   },
+   "postgres-0": {
+    "cpu_m": 195,
+    "mem_mi": 46
+   },
+   "redis-0": {
+    "cpu_m": 38,
+    "mem_mi": 107
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 73,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 19259,
+   "cache_misses": 8611,
+   "cache_errors": 0,
+   "kafka_published_events": 110000,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 109667,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 63,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 40,
+  "lag": 737,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 104,
+    "mem_mi": 12
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 96,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 18,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 19,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 171,
+    "mem_mi": 74
+   },
+   "kafka-0": {
+    "cpu_m": 321,
+    "mem_mi": 437
+   },
+   "postgres-0": {
+    "cpu_m": 195,
+    "mem_mi": 46
+   },
+   "redis-0": {
+    "cpu_m": 38,
+    "mem_mi": 107
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 73,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 25211,
+   "cache_misses": 10041,
+   "cache_errors": 0,
+   "kafka_published_events": 139560,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 139651,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 71,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 40,
+  "lag": 387,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 149,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 139,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 28,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 26,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 229,
+    "mem_mi": 77
+   },
+   "kafka-0": {
+    "cpu_m": 321,
+    "mem_mi": 437
+   },
+   "postgres-0": {
+    "cpu_m": 108,
+    "mem_mi": 62
+   },
+   "redis-0": {
+    "cpu_m": 80,
+    "mem_mi": 126
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 31926,
+   "cache_misses": 11451,
+   "cache_errors": 0,
+   "kafka_published_events": 171620,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 171536,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 78,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 57,
+  "lag": 717,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 149,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 139,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 28,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 26,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 229,
+    "mem_mi": 77
+   },
+   "kafka-0": {
+    "cpu_m": 321,
+    "mem_mi": 437
+   },
+   "postgres-0": {
+    "cpu_m": 108,
+    "mem_mi": 62
+   },
+   "redis-0": {
+    "cpu_m": 80,
+    "mem_mi": 126
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 39832,
+   "cache_misses": 12905,
+   "cache_errors": 0,
+   "kafka_published_events": 207500,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 207697,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 86,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 57,
+  "lag": 526,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 182,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 170,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 36,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 34,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 337,
+    "mem_mi": 86
+   },
+   "kafka-0": {
+    "cpu_m": 345,
+    "mem_mi": 439
+   },
+   "postgres-0": {
+    "cpu_m": 114,
+    "mem_mi": 64
+   },
+   "redis-0": {
+    "cpu_m": 88,
+    "mem_mi": 125
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 48438,
+   "cache_misses": 14367,
+   "cache_errors": 0,
+   "kafka_published_events": 247520,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 247521,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 93,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 70,
+  "lag": 1306,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 182,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 170,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 36,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 34,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 337,
+    "mem_mi": 86
+   },
+   "kafka-0": {
+    "cpu_m": 345,
+    "mem_mi": 439
+   },
+   "postgres-0": {
+    "cpu_m": 114,
+    "mem_mi": 64
+   },
+   "redis-0": {
+    "cpu_m": 88,
+    "mem_mi": 125
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 58214,
+   "cache_misses": 15857,
+   "cache_errors": 0,
+   "kafka_published_events": 291000,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 291311,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 101,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 70,
+  "lag": 640,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 192,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 191,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 38,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 38,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 405,
+    "mem_mi": 85
+   },
+   "kafka-0": {
+    "cpu_m": 405,
+    "mem_mi": 492
+   },
+   "postgres-0": {
+    "cpu_m": 206,
+    "mem_mi": 69
+   },
+   "redis-0": {
+    "cpu_m": 128,
+    "mem_mi": 132
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 67754,
+   "cache_misses": 18185,
+   "cache_errors": 0,
+   "kafka_published_events": 341000,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 340393,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 108,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 70,
+  "lag": 1307,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 192,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 191,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 38,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 38,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 405,
+    "mem_mi": 85
+   },
+   "kafka-0": {
+    "cpu_m": 405,
+    "mem_mi": 492
+   },
+   "postgres-0": {
+    "cpu_m": 206,
+    "mem_mi": 69
+   },
+   "redis-0": {
+    "cpu_m": 128,
+    "mem_mi": 132
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 77436,
+   "cache_misses": 20995,
+   "cache_errors": 0,
+   "kafka_published_events": 391440,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 391134,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 115,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 76,
+  "lag": 1281,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 215,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 191,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 38,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 39,
+    "mem_mi": 9
+   },
+   "k6-62nvg": {
+    "cpu_m": 405,
+    "mem_mi": 85
+   },
+   "kafka-0": {
+    "cpu_m": 390,
+    "mem_mi": 444
+   },
+   "postgres-0": {
+    "cpu_m": 178,
+    "mem_mi": 67
+   },
+   "redis-0": {
+    "cpu_m": 109,
+    "mem_mi": 174
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 124,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 88053,
+   "cache_misses": 23983,
+   "cache_errors": 0,
+   "kafka_published_events": 444180,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 444158,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 122,
+  "replicas": 2,
+  "desired": 2,
+  "hpa_cpu_pct": 76,
+  "lag": 672,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 215,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 191,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 38,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 39,
+    "mem_mi": 9
+   },
+   "k6-62nvg": {
+    "cpu_m": 405,
+    "mem_mi": 85
+   },
+   "kafka-0": {
+    "cpu_m": 390,
+    "mem_mi": 444
+   },
+   "postgres-0": {
+    "cpu_m": 178,
+    "mem_mi": 67
+   },
+   "redis-0": {
+    "cpu_m": 109,
+    "mem_mi": 174
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 124,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 99509,
+   "cache_misses": 26820,
+   "cache_errors": 0,
+   "kafka_published_events": 501780,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 501615,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 129,
+  "replicas": 2,
+  "desired": 3,
+  "hpa_cpu_pct": 81,
+  "lag": 801,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 217,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 190,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 38,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 38,
+    "mem_mi": 9
+   },
+   "k6-62nvg": {
+    "cpu_m": 405,
+    "mem_mi": 91
+   },
+   "kafka-0": {
+    "cpu_m": 424,
+    "mem_mi": 447
+   },
+   "postgres-0": {
+    "cpu_m": 129,
+    "mem_mi": 69
+   },
+   "redis-0": {
+    "cpu_m": 149,
+    "mem_mi": 212
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 112269,
+   "cache_misses": 29313,
+   "cache_errors": 0,
+   "kafka_published_events": 561620,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 561842,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 137,
+  "replicas": 2,
+  "desired": 3,
+  "hpa_cpu_pct": 81,
+  "lag": 865,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 217,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 190,
+    "mem_mi": 12
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 38,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 38,
+    "mem_mi": 9
+   },
+   "k6-62nvg": {
+    "cpu_m": 405,
+    "mem_mi": 91
+   },
+   "kafka-0": {
+    "cpu_m": 424,
+    "mem_mi": 447
+   },
+   "postgres-0": {
+    "cpu_m": 129,
+    "mem_mi": 69
+   },
+   "redis-0": {
+    "cpu_m": 149,
+    "mem_mi": 212
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 126810,
+   "cache_misses": 31487,
+   "cache_errors": 0,
+   "kafka_published_events": 628760,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 628235,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 144,
+  "replicas": 3,
+  "desired": 3,
+  "hpa_cpu_pct": 81,
+  "lag": 1167,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 250,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 3,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 232,
+    "mem_mi": 13
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 46,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 46,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 469,
+    "mem_mi": 99
+   },
+   "kafka-0": {
+    "cpu_m": 457,
+    "mem_mi": 451
+   },
+   "postgres-0": {
+    "cpu_m": 125,
+    "mem_mi": 70
+   },
+   "redis-0": {
+    "cpu_m": 151,
+    "mem_mi": 178
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 142339,
+   "cache_misses": 33401,
+   "cache_errors": 0,
+   "kafka_published_events": 698600,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 698827,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 152,
+  "replicas": 3,
+  "desired": 3,
+  "hpa_cpu_pct": 81,
+  "lag": 1249,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 250,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 3,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 232,
+    "mem_mi": 13
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 46,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 46,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 469,
+    "mem_mi": 99
+   },
+   "kafka-0": {
+    "cpu_m": 457,
+    "mem_mi": 451
+   },
+   "postgres-0": {
+    "cpu_m": 125,
+    "mem_mi": 70
+   },
+   "redis-0": {
+    "cpu_m": 151,
+    "mem_mi": 178
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 158835,
+   "cache_misses": 35015,
+   "cache_errors": 0,
+   "kafka_published_events": 770980,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 771267,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 159,
+  "replicas": 3,
+  "desired": 3,
+  "hpa_cpu_pct": 96,
+  "lag": 1680,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 258,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 238,
+    "mem_mi": 13
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 46,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 45,
+    "mem_mi": 9
+   },
+   "k6-62nvg": {
+    "cpu_m": 512,
+    "mem_mi": 112
+   },
+   "kafka-0": {
+    "cpu_m": 390,
+    "mem_mi": 436
+   },
+   "postgres-0": {
+    "cpu_m": 115,
+    "mem_mi": 71
+   },
+   "redis-0": {
+    "cpu_m": 172,
+    "mem_mi": 196
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 176597,
+   "cache_misses": 36565,
+   "cache_errors": 0,
+   "kafka_published_events": 847100,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 846933,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 167,
+  "replicas": 3,
+  "desired": 3,
+  "hpa_cpu_pct": 96,
+  "lag": 1311,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 258,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 238,
+    "mem_mi": 13
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 46,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 45,
+    "mem_mi": 9
+   },
+   "k6-62nvg": {
+    "cpu_m": 512,
+    "mem_mi": 112
+   },
+   "kafka-0": {
+    "cpu_m": 390,
+    "mem_mi": 436
+   },
+   "postgres-0": {
+    "cpu_m": 115,
+    "mem_mi": 71
+   },
+   "redis-0": {
+    "cpu_m": 172,
+    "mem_mi": 196
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 195066,
+   "cache_misses": 38025,
+   "cache_errors": 0,
+   "kafka_published_events": 925280,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 925432,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 174,
+  "replicas": 3,
+  "desired": 3,
+  "hpa_cpu_pct": 66,
+  "lag": 1339,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 276,
+    "mem_mi": 12
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 1,
+    "mem_mi": 4
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 246,
+    "mem_mi": 13
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 50,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 51,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 541,
+    "mem_mi": 119
+   },
+   "kafka-0": {
+    "cpu_m": 505,
+    "mem_mi": 439
+   },
+   "postgres-0": {
+    "cpu_m": 270,
+    "mem_mi": 70
+   },
+   "redis-0": {
+    "cpu_m": 116,
+    "mem_mi": 225
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 60,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 214392,
+   "cache_misses": 39512,
+   "cache_errors": 0,
+   "kafka_published_events": 1008940,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1009222,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 181,
+  "replicas": 3,
+  "desired": 3,
+  "hpa_cpu_pct": 66,
+  "lag": 786,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 276,
+    "mem_mi": 12
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 1,
+    "mem_mi": 4
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 246,
+    "mem_mi": 13
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 50,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 51,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 541,
+    "mem_mi": 119
+   },
+   "kafka-0": {
+    "cpu_m": 505,
+    "mem_mi": 439
+   },
+   "postgres-0": {
+    "cpu_m": 270,
+    "mem_mi": 70
+   },
+   "redis-0": {
+    "cpu_m": 116,
+    "mem_mi": 225
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 60,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 234676,
+   "cache_misses": 41047,
+   "cache_errors": 0,
+   "kafka_published_events": 1096880,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1097200,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 189,
+  "replicas": 3,
+  "desired": 3,
+  "hpa_cpu_pct": 69,
+  "lag": 1695,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 305,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 1,
+    "mem_mi": 4
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 263,
+    "mem_mi": 14
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 50,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 53,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 632,
+    "mem_mi": 132
+   },
+   "kafka-0": {
+    "cpu_m": 438,
+    "mem_mi": 449
+   },
+   "postgres-0": {
+    "cpu_m": 111,
+    "mem_mi": 70
+   },
+   "redis-0": {
+    "cpu_m": 261,
+    "mem_mi": 276
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 60,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 256189,
+   "cache_misses": 42642,
+   "cache_errors": 0,
+   "kafka_published_events": 1188400,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1188127,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 197,
+  "replicas": 3,
+  "desired": 3,
+  "hpa_cpu_pct": 69,
+  "lag": 1911,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 305,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 1,
+    "mem_mi": 4
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 263,
+    "mem_mi": 14
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 50,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 53,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 632,
+    "mem_mi": 132
+   },
+   "kafka-0": {
+    "cpu_m": 438,
+    "mem_mi": 449
+   },
+   "postgres-0": {
+    "cpu_m": 111,
+    "mem_mi": 70
+   },
+   "redis-0": {
+    "cpu_m": 261,
+    "mem_mi": 276
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 60,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 279561,
+   "cache_misses": 44224,
+   "cache_errors": 0,
+   "kafka_published_events": 1286480,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1287127,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 204,
+  "replicas": 3,
+  "desired": 3,
+  "hpa_cpu_pct": 75,
+  "lag": 1097,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 305,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 309,
+    "mem_mi": 14
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 61,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 56,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 696,
+    "mem_mi": 133
+   },
+   "kafka-0": {
+    "cpu_m": 472,
+    "mem_mi": 456
+   },
+   "postgres-0": {
+    "cpu_m": 138,
+    "mem_mi": 71
+   },
+   "redis-0": {
+    "cpu_m": 179,
+    "mem_mi": 357
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 295740,
+   "cache_misses": 50678,
+   "cache_errors": 10017,
+   "kafka_published_events": 1356940,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1356822,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 211,
+  "replicas": 3,
+  "desired": 3,
+  "hpa_cpu_pct": 75,
+  "lag": 1572,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 305,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 309,
+    "mem_mi": 14
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 61,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 56,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 696,
+    "mem_mi": 133
+   },
+   "kafka-0": {
+    "cpu_m": 472,
+    "mem_mi": 456
+   },
+   "postgres-0": {
+    "cpu_m": 138,
+    "mem_mi": 71
+   },
+   "redis-0": {
+    "cpu_m": 179,
+    "mem_mi": 357
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 316310,
+   "cache_misses": 54554,
+   "cache_errors": 14465,
+   "kafka_published_events": 1447520,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1448523,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 219,
+  "replicas": 3,
+  "desired": 4,
+  "hpa_cpu_pct": 82,
+  "lag": 2309,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 344,
+    "mem_mi": 20
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 54,
+    "mem_mi": 18
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 301,
+    "mem_mi": 18
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 50,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 50,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 709,
+    "mem_mi": 276
+   },
+   "kafka-0": {
+    "cpu_m": 451,
+    "mem_mi": 453
+   },
+   "postgres-0": {
+    "cpu_m": 228,
+    "mem_mi": 94
+   },
+   "redis-0": {
+    "cpu_m": 318,
+    "mem_mi": 268
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 20,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 342293,
+   "cache_misses": 56094,
+   "cache_errors": 14465,
+   "kafka_published_events": 1557180,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1559523,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 228,
+  "replicas": 3,
+  "desired": 4,
+  "hpa_cpu_pct": 82,
+  "lag": 1534,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 344,
+    "mem_mi": 20
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 54,
+    "mem_mi": 18
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 301,
+    "mem_mi": 18
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 50,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 50,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 709,
+    "mem_mi": 276
+   },
+   "kafka-0": {
+    "cpu_m": 451,
+    "mem_mi": 453
+   },
+   "postgres-0": {
+    "cpu_m": 228,
+    "mem_mi": 94
+   },
+   "redis-0": {
+    "cpu_m": 318,
+    "mem_mi": 268
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 20,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 372646,
+   "cache_misses": 57809,
+   "cache_errors": 14465,
+   "kafka_published_events": 1686040,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1687523,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 235,
+  "replicas": 4,
+  "desired": 4,
+  "hpa_cpu_pct": 93,
+  "lag": 1298,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 360,
+    "mem_mi": 21
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 215,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 301,
+    "mem_mi": 18
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 74,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 77,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 861,
+    "mem_mi": 276
+   },
+   "kafka-0": {
+    "cpu_m": 555,
+    "mem_mi": 456
+   },
+   "postgres-0": {
+    "cpu_m": 317,
+    "mem_mi": 96
+   },
+   "redis-0": {
+    "cpu_m": 260,
+    "mem_mi": 266
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 58,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 400576,
+   "cache_misses": 59326,
+   "cache_errors": 14465,
+   "kafka_published_events": 1802780,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1803523,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 243,
+  "replicas": 4,
+  "desired": 4,
+  "hpa_cpu_pct": 93,
+  "lag": 832,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 360,
+    "mem_mi": 21
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 215,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 301,
+    "mem_mi": 18
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 74,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 77,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 861,
+    "mem_mi": 276
+   },
+   "kafka-0": {
+    "cpu_m": 555,
+    "mem_mi": 456
+   },
+   "postgres-0": {
+    "cpu_m": 317,
+    "mem_mi": 96
+   },
+   "redis-0": {
+    "cpu_m": 260,
+    "mem_mi": 266
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 58,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 429769,
+   "cache_misses": 60861,
+   "cache_errors": 14465,
+   "kafka_published_events": 1927080,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1927523,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 251,
+  "replicas": 4,
+  "desired": 5,
+  "hpa_cpu_pct": 87,
+  "lag": 897,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 337,
+    "mem_mi": 19
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 221,
+    "mem_mi": 17
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 310,
+    "mem_mi": 19
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 69,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 72,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 832,
+    "mem_mi": 299
+   },
+   "kafka-0": {
+    "cpu_m": 597,
+    "mem_mi": 458
+   },
+   "postgres-0": {
+    "cpu_m": 143,
+    "mem_mi": 96
+   },
+   "redis-0": {
+    "cpu_m": 255,
+    "mem_mi": 332
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 443072,
+   "cache_misses": 75736,
+   "cache_errors": 39743,
+   "kafka_published_events": 1988320,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 1990403,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 258,
+  "replicas": 5,
+  "desired": 5,
+  "hpa_cpu_pct": 86,
+  "lag": 280,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 337,
+    "mem_mi": 19
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 221,
+    "mem_mi": 17
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 310,
+    "mem_mi": 19
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 69,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 72,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 832,
+    "mem_mi": 299
+   },
+   "kafka-0": {
+    "cpu_m": 597,
+    "mem_mi": 458
+   },
+   "postgres-0": {
+    "cpu_m": 143,
+    "mem_mi": 96
+   },
+   "redis-0": {
+    "cpu_m": 255,
+    "mem_mi": 332
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 470823,
+   "cache_misses": 77273,
+   "cache_errors": 39743,
+   "kafka_published_events": 2105680,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 2107403,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 265,
+  "replicas": 5,
+  "desired": 5,
+  "hpa_cpu_pct": 86,
+  "lag": 549,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 363,
+    "mem_mi": 27
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 250,
+    "mem_mi": 17
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 46,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 34,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 326,
+    "mem_mi": 19
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 43,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 44,
+    "mem_mi": 7
+   },
+   "k6-62nvg": {
+    "cpu_m": 859,
+    "mem_mi": 313
+   },
+   "kafka-0": {
+    "cpu_m": 469,
+    "mem_mi": 458
+   },
+   "postgres-0": {
+    "cpu_m": 351,
+    "mem_mi": 116
+   },
+   "redis-0": {
+    "cpu_m": 255,
+    "mem_mi": 332
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 485761,
+   "cache_misses": 88574,
+   "cache_errors": 57963,
+   "kafka_published_events": 2175700,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 2177187,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 273,
+  "replicas": 5,
+  "desired": 6,
+  "hpa_cpu_pct": 81,
+  "lag": 624,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 363,
+    "mem_mi": 27
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 250,
+    "mem_mi": 17
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 46,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 34,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 326,
+    "mem_mi": 19
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 43,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 44,
+    "mem_mi": 7
+   },
+   "k6-62nvg": {
+    "cpu_m": 859,
+    "mem_mi": 313
+   },
+   "kafka-0": {
+    "cpu_m": 469,
+    "mem_mi": 458
+   },
+   "postgres-0": {
+    "cpu_m": 351,
+    "mem_mi": 116
+   },
+   "redis-0": {
+    "cpu_m": 255,
+    "mem_mi": 332
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 515651,
+   "cache_misses": 90204,
+   "cache_errors": 57978,
+   "kafka_published_events": 2301860,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 2303935,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 281,
+  "replicas": 5,
+  "desired": 6,
+  "hpa_cpu_pct": 81,
+  "lag": 1487,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 336,
+    "mem_mi": 20
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 237,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 49,
+    "mem_mi": 9
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 34,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 299,
+    "mem_mi": 20
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 64,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 44,
+    "mem_mi": 7
+   },
+   "k6-62nvg": {
+    "cpu_m": 860,
+    "mem_mi": 348
+   },
+   "kafka-0": {
+    "cpu_m": 485,
+    "mem_mi": 452
+   },
+   "postgres-0": {
+    "cpu_m": 301,
+    "mem_mi": 124
+   },
+   "redis-0": {
+    "cpu_m": 415,
+    "mem_mi": 477
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 545123,
+   "cache_misses": 91779,
+   "cache_errors": 57978,
+   "kafka_published_events": 2424880,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 2426935,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 289,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 76,
+  "lag": 1218,
+  "top": {
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 336,
+    "mem_mi": 20
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 237,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 49,
+    "mem_mi": 9
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 34,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 299,
+    "mem_mi": 20
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 64,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 44,
+    "mem_mi": 7
+   },
+   "k6-62nvg": {
+    "cpu_m": 860,
+    "mem_mi": 348
+   },
+   "kafka-0": {
+    "cpu_m": 485,
+    "mem_mi": 452
+   },
+   "postgres-0": {
+    "cpu_m": 301,
+    "mem_mi": 124
+   },
+   "redis-0": {
+    "cpu_m": 415,
+    "mem_mi": 477
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 574540,
+   "cache_misses": 93328,
+   "cache_errors": 57978,
+   "kafka_published_events": 2545160,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 2546935,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 297,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 76,
+  "lag": 1910,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 316,
+    "mem_mi": 20
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 221,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 42,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 27,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 284,
+    "mem_mi": 20
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 72,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 67,
+    "mem_mi": 9
+   },
+   "k6-62nvg": {
+    "cpu_m": 795,
+    "mem_mi": 349
+   },
+   "kafka-0": {
+    "cpu_m": 599,
+    "mem_mi": 448
+   },
+   "postgres-0": {
+    "cpu_m": 240,
+    "mem_mi": 124
+   },
+   "redis-0": {
+    "cpu_m": 249,
+    "mem_mi": 266
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 90,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 604905,
+   "cache_misses": 94921,
+   "cache_errors": 57978,
+   "kafka_published_events": 2675840,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 2677935,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 304,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 59,
+  "lag": 1504,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 316,
+    "mem_mi": 20
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 221,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 42,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 27,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 284,
+    "mem_mi": 20
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 72,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 67,
+    "mem_mi": 9
+   },
+   "k6-62nvg": {
+    "cpu_m": 795,
+    "mem_mi": 349
+   },
+   "kafka-0": {
+    "cpu_m": 599,
+    "mem_mi": 448
+   },
+   "postgres-0": {
+    "cpu_m": 240,
+    "mem_mi": 124
+   },
+   "redis-0": {
+    "cpu_m": 249,
+    "mem_mi": 266
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 90,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 634460,
+   "cache_misses": 96478,
+   "cache_errors": 57978,
+   "kafka_published_events": 2802740,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 2803935,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 312,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 59,
+  "lag": 2379,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 309,
+    "mem_mi": 20
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 227,
+    "mem_mi": 15
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 42,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 26,
+    "mem_mi": 7
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 262,
+    "mem_mi": 19
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 74,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 74,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 814,
+    "mem_mi": 378
+   },
+   "kafka-0": {
+    "cpu_m": 620,
+    "mem_mi": 497
+   },
+   "postgres-0": {
+    "cpu_m": 139,
+    "mem_mi": 125
+   },
+   "redis-0": {
+    "cpu_m": 240,
+    "mem_mi": 265
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 663884,
+   "cache_misses": 98085,
+   "cache_errors": 58037,
+   "kafka_published_events": 2929960,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 2930000,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 319,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 57,
+  "lag": 0,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 309,
+    "mem_mi": 20
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 227,
+    "mem_mi": 15
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 42,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 26,
+    "mem_mi": 7
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 262,
+    "mem_mi": 19
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 74,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 74,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 814,
+    "mem_mi": 378
+   },
+   "kafka-0": {
+    "cpu_m": 620,
+    "mem_mi": 497
+   },
+   "postgres-0": {
+    "cpu_m": 139,
+    "mem_mi": 125
+   },
+   "redis-0": {
+    "cpu_m": 240,
+    "mem_mi": 265
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 681991,
+   "cache_misses": 106529,
+   "cache_errors": 71938,
+   "kafka_published_events": 3009660,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3009660,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 326,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 57,
+  "lag": 0,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 300,
+    "mem_mi": 20
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 206,
+    "mem_mi": 19
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 42,
+    "mem_mi": 9
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 30,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 262,
+    "mem_mi": 19
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 66,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 73,
+    "mem_mi": 10
+   },
+   "k6-62nvg": {
+    "cpu_m": 778,
+    "mem_mi": 379
+   },
+   "kafka-0": {
+    "cpu_m": 579,
+    "mem_mi": 456
+   },
+   "postgres-0": {
+    "cpu_m": 136,
+    "mem_mi": 125
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 681991,
+   "cache_misses": 129343,
+   "cache_errors": 121082,
+   "kafka_published_events": 3009660,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3009660,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 334,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 112,
+  "lag": 1501,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 1,
+    "mem_mi": 3
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 300,
+    "mem_mi": 20
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 206,
+    "mem_mi": 19
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 42,
+    "mem_mi": 9
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 30,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 262,
+    "mem_mi": 19
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 66,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 73,
+    "mem_mi": 10
+   },
+   "k6-62nvg": {
+    "cpu_m": 778,
+    "mem_mi": 379
+   },
+   "kafka-0": {
+    "cpu_m": 579,
+    "mem_mi": 456
+   },
+   "postgres-0": {
+    "cpu_m": 136,
+    "mem_mi": 125
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 684108,
+   "cache_misses": 150300,
+   "cache_errors": 163367,
+   "kafka_published_events": 3021140,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3021180,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 341,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 112,
+  "lag": 0,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 4,
+    "mem_mi": 7
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 272,
+    "mem_mi": 22
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 206,
+    "mem_mi": 19
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 43,
+    "mem_mi": 9
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 30,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 251,
+    "mem_mi": 22
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 16,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 27,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 747,
+    "mem_mi": 385
+   },
+   "kafka-0": {
+    "cpu_m": 289,
+    "mem_mi": 456
+   },
+   "postgres-0": {
+    "cpu_m": 728,
+    "mem_mi": 132
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 6,
+    "mem_mi": 10
+   }
+  },
+  "app": {
+   "cache_hits": 694243,
+   "cache_misses": 165616,
+   "cache_errors": 188660,
+   "kafka_published_events": 3068200,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3068200,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 348,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 104,
+  "lag": 0,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 4,
+    "mem_mi": 7
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 272,
+    "mem_mi": 22
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 206,
+    "mem_mi": 19
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 43,
+    "mem_mi": 9
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 30,
+    "mem_mi": 8
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 251,
+    "mem_mi": 22
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 16,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 27,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 747,
+    "mem_mi": 385
+   },
+   "kafka-0": {
+    "cpu_m": 289,
+    "mem_mi": 456
+   },
+   "postgres-0": {
+    "cpu_m": 728,
+    "mem_mi": 132
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 6,
+    "mem_mi": 10
+   }
+  },
+  "app": {
+   "cache_hits": 694243,
+   "cache_misses": 189431,
+   "cache_errors": 224993,
+   "kafka_published_events": 3068200,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3068200,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 356,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 104,
+  "lag": 0,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 4,
+    "mem_mi": 7
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 290,
+    "mem_mi": 30
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 210,
+    "mem_mi": 18
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 113,
+    "mem_mi": 17
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 44,
+    "mem_mi": 12
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 264,
+    "mem_mi": 21
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 14,
+    "mem_mi": 7
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 14,
+    "mem_mi": 7
+   },
+   "k6-62nvg": {
+    "cpu_m": 944,
+    "mem_mi": 498
+   },
+   "kafka-0": {
+    "cpu_m": 217,
+    "mem_mi": 457
+   },
+   "postgres-0": {
+    "cpu_m": 949,
+    "mem_mi": 125
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 77,
+    "mem_mi": 10
+   }
+  },
+  "app": {
+   "cache_hits": 694243,
+   "cache_misses": 212909,
+   "cache_errors": 260578,
+   "kafka_published_events": 3068200,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3068200,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 364,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 110,
+  "lag": 0,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 4,
+    "mem_mi": 7
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 290,
+    "mem_mi": 30
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 210,
+    "mem_mi": 18
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 113,
+    "mem_mi": 17
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 44,
+    "mem_mi": 12
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 264,
+    "mem_mi": 21
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 14,
+    "mem_mi": 7
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 14,
+    "mem_mi": 7
+   },
+   "k6-62nvg": {
+    "cpu_m": 944,
+    "mem_mi": 498
+   },
+   "kafka-0": {
+    "cpu_m": 217,
+    "mem_mi": 457
+   },
+   "postgres-0": {
+    "cpu_m": 949,
+    "mem_mi": 125
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 77,
+    "mem_mi": 10
+   }
+  },
+  "app": {
+   "cache_hits": 694243,
+   "cache_misses": 236335,
+   "cache_errors": 297094,
+   "kafka_published_events": 3068200,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3068200,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 371,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 110,
+  "lag": 382,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 107,
+    "mem_mi": 12
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 204,
+    "mem_mi": 34
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 130,
+    "mem_mi": 19
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 128,
+    "mem_mi": 18
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 116,
+    "mem_mi": 15
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 142,
+    "mem_mi": 22
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 6,
+    "mem_mi": 7
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 6,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 1123,
+    "mem_mi": 627
+   },
+   "kafka-0": {
+    "cpu_m": 228,
+    "mem_mi": 456
+   },
+   "postgres-0": {
+    "cpu_m": 995,
+    "mem_mi": 87
+   },
+   "redis-0": {
+    "cpu_m": 499,
+    "mem_mi": 265
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 2,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 694277,
+   "cache_misses": 257331,
+   "cache_errors": 330804,
+   "kafka_published_events": 3068340,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3068340,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 379,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 69,
+  "lag": 1004,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 107,
+    "mem_mi": 12
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 204,
+    "mem_mi": 34
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 130,
+    "mem_mi": 19
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 128,
+    "mem_mi": 18
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 116,
+    "mem_mi": 15
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 142,
+    "mem_mi": 22
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 6,
+    "mem_mi": 7
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 6,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 1123,
+    "mem_mi": 627
+   },
+   "kafka-0": {
+    "cpu_m": 228,
+    "mem_mi": 456
+   },
+   "postgres-0": {
+    "cpu_m": 995,
+    "mem_mi": 87
+   },
+   "redis-0": {
+    "cpu_m": 499,
+    "mem_mi": 265
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 2,
+    "mem_mi": 9
+   }
+  },
+  "app": {
+   "cache_hits": 706401,
+   "cache_misses": 266165,
+   "cache_errors": 343685,
+   "kafka_published_events": 3124980,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3125094,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 386,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 69,
+  "lag": 1106,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 135,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 233,
+    "mem_mi": 34
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 146,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 159,
+    "mem_mi": 21
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 149,
+    "mem_mi": 17
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 156,
+    "mem_mi": 22
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 6,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 4,
+    "mem_mi": 7
+   },
+   "k6-62nvg": {
+    "cpu_m": 984,
+    "mem_mi": 636
+   },
+   "kafka-0": {
+    "cpu_m": 330,
+    "mem_mi": 527
+   },
+   "postgres-0": {
+    "cpu_m": 725,
+    "mem_mi": 147
+   },
+   "redis-0": {
+    "cpu_m": 499,
+    "mem_mi": 265
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 7
+   }
+  },
+  "app": {
+   "cache_hits": 723588,
+   "cache_misses": 267727,
+   "cache_errors": 343685,
+   "kafka_published_events": 3200640,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3201382,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 393,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 77,
+  "lag": 987,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 135,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 233,
+    "mem_mi": 34
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 146,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 159,
+    "mem_mi": 21
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 149,
+    "mem_mi": 17
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 156,
+    "mem_mi": 22
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 6,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 4,
+    "mem_mi": 7
+   },
+   "k6-62nvg": {
+    "cpu_m": 984,
+    "mem_mi": 636
+   },
+   "kafka-0": {
+    "cpu_m": 330,
+    "mem_mi": 527
+   },
+   "postgres-0": {
+    "cpu_m": 725,
+    "mem_mi": 147
+   },
+   "redis-0": {
+    "cpu_m": 499,
+    "mem_mi": 265
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 7
+   }
+  },
+  "app": {
+   "cache_hits": 737039,
+   "cache_misses": 269133,
+   "cache_errors": 343685,
+   "kafka_published_events": 3258020,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3257780,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 401,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 77,
+  "lag": 460,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 96,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 183,
+    "mem_mi": 29
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 81,
+    "mem_mi": 17
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 85,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 80,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 141,
+    "mem_mi": 20
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 38,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 42,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 553,
+    "mem_mi": 610
+   },
+   "kafka-0": {
+    "cpu_m": 383,
+    "mem_mi": 459
+   },
+   "postgres-0": {
+    "cpu_m": 160,
+    "mem_mi": 149
+   },
+   "redis-0": {
+    "cpu_m": 344,
+    "mem_mi": 267
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 7
+   }
+  },
+  "app": {
+   "cache_hits": 746949,
+   "cache_misses": 270540,
+   "cache_errors": 343685,
+   "kafka_published_events": 3302600,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3302976,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 408,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 77,
+  "lag": 189,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 96,
+    "mem_mi": 13
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 183,
+    "mem_mi": 29
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 81,
+    "mem_mi": 17
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 85,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 80,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 141,
+    "mem_mi": 20
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 38,
+    "mem_mi": 9
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 42,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 553,
+    "mem_mi": 610
+   },
+   "kafka-0": {
+    "cpu_m": 383,
+    "mem_mi": 459
+   },
+   "postgres-0": {
+    "cpu_m": 160,
+    "mem_mi": 149
+   },
+   "redis-0": {
+    "cpu_m": 344,
+    "mem_mi": 267
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 7
+   }
+  },
+  "app": {
+   "cache_hits": 753224,
+   "cache_misses": 271922,
+   "cache_errors": 343685,
+   "kafka_published_events": 3333460,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3333589,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 415,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 64,
+  "lag": 208,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 38,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 109,
+    "mem_mi": 28
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 48,
+    "mem_mi": 18
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 85,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 49,
+    "mem_mi": 15
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 79,
+    "mem_mi": 20
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 41,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 36,
+    "mem_mi": 8
+   },
+   "k6-62nvg": {
+    "cpu_m": 393,
+    "mem_mi": 662
+   },
+   "kafka-0": {
+    "cpu_m": 433,
+    "mem_mi": 460
+   },
+   "postgres-0": {
+    "cpu_m": 171,
+    "mem_mi": 147
+   },
+   "redis-0": {
+    "cpu_m": 112,
+    "mem_mi": 266
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 84,
+    "mem_mi": 7
+   }
+  },
+  "app": {
+   "cache_hits": 755776,
+   "cache_misses": 273412,
+   "cache_errors": 344494,
+   "kafka_published_events": 3349140,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3349378,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 422,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 64,
+  "lag": 0,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 38,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 109,
+    "mem_mi": 28
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 48,
+    "mem_mi": 18
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 85,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 49,
+    "mem_mi": 15
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 79,
+    "mem_mi": 20
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 41,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 36,
+    "mem_mi": 8
+   },
+   "kafka-0": {
+    "cpu_m": 433,
+    "mem_mi": 460
+   },
+   "postgres-0": {
+    "cpu_m": 171,
+    "mem_mi": 147
+   },
+   "redis-0": {
+    "cpu_m": 112,
+    "mem_mi": 266
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 84,
+    "mem_mi": 7
+   }
+  },
+  "app": {
+   "cache_hits": 756295,
+   "cache_misses": 273849,
+   "cache_errors": 344494,
+   "kafka_published_events": 3353760,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3353760,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 429,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 25,
+  "lag": 0,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 38,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 109,
+    "mem_mi": 28
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 13,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 37,
+    "mem_mi": 15
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 26,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 43,
+    "mem_mi": 19
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 26,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 16,
+    "mem_mi": 8
+   },
+   "kafka-0": {
+    "cpu_m": 258,
+    "mem_mi": 530
+   },
+   "postgres-0": {
+    "cpu_m": 171,
+    "mem_mi": 147
+   },
+   "redis-0": {
+    "cpu_m": 148,
+    "mem_mi": 443
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 7
+   }
+  },
+  "app": {
+   "cache_hits": 756295,
+   "cache_misses": 273849,
+   "cache_errors": 344494,
+   "kafka_published_events": 3353760,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3353760,
+   "consumer_retries": 0
+  }
+ },
+ {
+  "t": 436,
+  "replicas": 6,
+  "desired": 6,
+  "hpa_cpu_pct": 25,
+  "lag": 0,
+  "top": {
+   "api-5d9697d68f-7hh27": {
+    "cpu_m": 38,
+    "mem_mi": 16
+   },
+   "api-5d9697d68f-g58zp": {
+    "cpu_m": 109,
+    "mem_mi": 28
+   },
+   "api-5d9697d68f-gxhrz": {
+    "cpu_m": 13,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-jdjx9": {
+    "cpu_m": 37,
+    "mem_mi": 15
+   },
+   "api-5d9697d68f-kzs2g": {
+    "cpu_m": 26,
+    "mem_mi": 14
+   },
+   "api-5d9697d68f-s58vk": {
+    "cpu_m": 43,
+    "mem_mi": 19
+   },
+   "consumer-86bb8f774d-bkwzp": {
+    "cpu_m": 26,
+    "mem_mi": 8
+   },
+   "consumer-86bb8f774d-pc9wg": {
+    "cpu_m": 16,
+    "mem_mi": 8
+   },
+   "kafka-0": {
+    "cpu_m": 258,
+    "mem_mi": 530
+   },
+   "postgres-0": {
+    "cpu_m": 171,
+    "mem_mi": 147
+   },
+   "redis-0": {
+    "cpu_m": 148,
+    "mem_mi": 443
+   },
+   "worker-6fcfc54b57-bvcmg": {
+    "cpu_m": 1,
+    "mem_mi": 7
+   }
+  },
+  "app": {
+   "cache_hits": 756295,
+   "cache_misses": 273849,
+   "cache_errors": 344494,
+   "kafka_published_events": 3353760,
+   "kafka_fallback_events": 0,
+   "breaker_opened": 0
+  },
+  "consumer": {
+   "consumer_applied_events": 3353760,
+   "consumer_retries": 0
+  }
+ }
+]
