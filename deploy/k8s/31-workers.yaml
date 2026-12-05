@@ -1,0 +1,51 @@
+# Kafka consumers: scale up to the partition count (6). Flusher worker is a
+# singleton (PostgreSQL advisory lock) and drains the Redis fallback buffer.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: consumer, namespace: counters}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: consumer}}
+  template:
+    metadata: {labels: {app: consumer}}
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: consumer
+          image: highload-counters:sis4
+          imagePullPolicy: Never
+          command: ["/app/consumer"]
+          envFrom:
+            - configMapRef: {name: counters-config}
+            - secretRef: {name: counters-secret}
+          env:
+            - name: GOMAXPROCS
+              valueFrom: {resourceFieldRef: {resource: limits.cpu, divisor: "1"}}
+          resources:
+            requests: {cpu: 100m, memory: 32Mi}
+            limits: {cpu: 500m, memory: 128Mi}
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 10
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: worker, namespace: counters}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: worker}}
+  template:
+    metadata: {labels: {app: worker}}
+    spec:
+      containers:
+        - name: worker
+          image: highload-counters:sis4
+          imagePullPolicy: Never
+          command: ["/app/worker"]
+          envFrom:
+            - configMapRef: {name: counters-config}
+            - secretRef: {name: counters-secret}
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {cpu: 250m, memory: 96Mi}

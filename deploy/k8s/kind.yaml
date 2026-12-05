@@ -1,0 +1,9 @@
+# Single-node kind cluster: enough for HPA (pods scale on one node) and keeps
+# the laptop's memory budget. NodePort 30080 -> host 18080 for manual checks.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: counters
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - {containerPort: 30080, hostPort: 18080, listenAddress: "127.0.0.1"}

@@ -3,6 +3,7 @@ package bootstrap
 import (
 	"context"
 	"errors"
+	"expvar"
 	"google.golang.org/grpc"
 	redisstore "highload-counters/internal/infrastructure/redis"
 	grpctransport "highload-counters/internal/transport/grpc"
@@ -26,6 +27,7 @@ func NewApp(c Config, d *Deps) *App {
 	restauth.New(d.Auth, &redisstore.RateLimiter{Client: d.Redis, Timeout: c.RedisTimeout}, c.AuthTimeout).RegisterRoutes(mux)
 	resolver := identity.Resolver{Mode: c.CounterAuthMode, Auth: d.Auth}
 	(&restcounters.Handler{Service: d.Counters, Identity: resolver, Timeout: c.RequestTimeout}).RegisterRoutes(mux)
+	mux.Handle("GET /debug/vars", expvar.Handler())
 	registerSwagger(mux)
 	return &App{config: c, grpc: grpctransport.New(d.Counters, resolver, c.RequestTimeout), server: &http.Server{
 		Addr: c.HTTPAddr, Handler: mux, ReadHeaderTimeout: 5 * time.Second,

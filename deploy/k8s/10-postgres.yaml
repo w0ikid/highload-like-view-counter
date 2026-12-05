@@ -1,0 +1,41 @@
+# Stateful workload in the cluster: StatefulSet + PVC (kind local-path).
+# Guaranteed QoS (requests == limits) so the database is the last to be
+# evicted and never throttled differently from what it requested.
+apiVersion: v1
+kind: Service
+metadata: {name: postgres, namespace: counters}
+spec:
+  clusterIP: None
+  selector: {app: postgres}
+  ports: [{port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: postgres, namespace: counters}
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          args: ["-c", "max_connections=200", "-c", "shared_buffers=128MB", "-c", "synchronous_commit=off"]
+          envFrom: [{secretRef: {name: counters-secret}}]
+          env: [{name: PGDATA, value: /var/lib/postgresql/data/pgdata}]
+          ports: [{containerPort: 5432}]
+          resources:
+            requests: {cpu: "1", memory: 512Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          readinessProbe:
+            exec: {command: ["pg_isready", "-U", "counters", "-d", "counters"]}
+            periodSeconds: 5
+          volumeMounts: [{name: data, mountPath: /var/lib/postgresql/data}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 2Gi}}

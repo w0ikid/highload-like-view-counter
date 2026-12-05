@@ -171,3 +171,87 @@ func (r *Repository) reconcilePost(ctx context.Context, id int64) error {
 	}
 	return postgres.MapError(tx.Commit())
 }
+
+// ApplyStream adds Kafka view events to post_counters and advances the stored
+// partition offsets in one transaction. Events below the stored offset were
+// already applied (redelivery after a crash or rebalance) and are skipped.
+// Returns how many events were applied.
+func (r *Repository) ApplyStream(ctx context.Context, topic string, events []domain.StreamView) (int, error) {
+	if len(events) == 0 {
+		return 0, nil
+	}
+	tx, err := r.db.BeginTxx(ctx, &sql.TxOptions{Isolation: sql.LevelReadCommitted})
+	if err != nil {
+		return 0, postgres.MapError(err)
+	}
+	defer tx.Rollback()
+	maxOffset := map[int]int64{}
+	for _, e := range events {
+		if o, ok := maxOffset[e.Partition]; !ok || e.Offset > o {
+			maxOffset[e.Partition] = e.Offset
+		}
+	}
+	partitions := make([]int64, 0, len(maxOffset))
+	for p := range maxOffset {
+		partitions = append(partitions, int64(p))
+	}
+	sort.Slice(partitions, func(i, j int) bool { return partitions[i] < partitions[j] })
+	if _, err = tx.ExecContext(ctx, `INSERT INTO kafka_offsets(topic,partition,next_offset) SELECT $1,p,0 FROM unnest($2::int[]) p ON CONFLICT DO NOTHING`, topic, pq.Array(partitions)); err != nil {
+		return 0, postgres.MapError(err)
+	}
+	rows, err := tx.QueryContext(ctx, `SELECT partition,next_offset FROM kafka_offsets WHERE topic=$1 AND partition=ANY($2::int[]) ORDER BY partition FOR UPDATE`, topic, pq.Array(partitions))
+	if err != nil {
+		return 0, postgres.MapError(err)
+	}
+	next := map[int]int64{}
+	for rows.Next() {
+		var p int
+		var o int64
+		if err = rows.Scan(&p, &o); err != nil {
+			rows.Close()
+			return 0, postgres.MapError(err)
+		}
+		next[p] = o
+	}
+	rows.Close()
+	if err = rows.Err(); err != nil {
+		return 0, postgres.MapError(err)
+	}
+	deltas := map[int64]int64{}
+	applied := 0
+	for _, e := range events {
+		if e.Offset < next[e.Partition] || e.PostID <= 0 {
+			continue
+		}
+		deltas[e.PostID]++
+		applied++
+	}
+	if len(deltas) > 0 {
+		ids := make([]int64, 0, len(deltas))
+		for id := range deltas {
+			ids = append(ids, id)
+		}
+		sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+		counts := make([]int64, len(ids))
+		for i, id := range ids {
+			counts[i] = deltas[id]
+		}
+		if _, err = tx.ExecContext(ctx, `UPDATE post_counters c SET views_count=c.views_count+d.delta FROM unnest($1::bigint[],$2::bigint[]) AS d(post_id,delta) WHERE c.post_id=d.post_id`, pq.Array(ids), pq.Array(counts)); err != nil {
+			return 0, postgres.MapError(err)
+		}
+	}
+	parts := make([]int64, 0, len(maxOffset))
+	offs := make([]int64, 0, len(maxOffset))
+	for _, p := range partitions {
+		if maxOffset[int(p)]+1 > next[int(p)] {
+			parts = append(parts, p)
+			offs = append(offs, maxOffset[int(p)]+1)
+		}
+	}
+	if len(parts) > 0 {
+		if _, err = tx.ExecContext(ctx, `UPDATE kafka_offsets k SET next_offset=u.o, updated_at=now() FROM unnest($2::int[],$3::bigint[]) AS u(p,o) WHERE k.topic=$1 AND k.partition=u.p`, topic, pq.Array(parts), pq.Array(offs)); err != nil {
+			return 0, postgres.MapError(err)
+		}
+	}
+	return applied, postgres.MapError(tx.Commit())
+}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/jmoiron/sqlx"
 	goredis "github.com/redis/go-redis/v9"
+	"highload-counters/internal/infrastructure/kafka"
 	"highload-counters/internal/infrastructure/mail"
 	"highload-counters/internal/infrastructure/postgres"
 	counterrepo "highload-counters/internal/infrastructure/postgres/counter"
@@ -17,6 +18,10 @@ import (
 	"highload-counters/internal/usecase/auth"
 	"highload-counters/internal/usecase/counters"
 	"highload-counters/internal/worker"
+	"highload-counters/internal/worker/consumer"
+	"highload-counters/pkg/breaker"
+	"highload-counters/pkg/metrics"
+	"log/slog"
 )
 
 type Deps struct {
@@ -26,6 +31,8 @@ type Deps struct {
 	DB       *sqlx.DB
 	Replica  *sqlx.DB // nil unless POSTGRES_REPLICA_DSN is set
 	Redis    *goredis.Client
+	Producer *kafka.Producer // nil unless VIEW_PIPELINE=kafka
+	Consumer *consumer.Consumer
 }
 
 func NewDeps(c Config) (*Deps, error) {
@@ -47,13 +54,32 @@ func NewDeps(c Config) (*Deps, error) {
 	}
 	// The worker keeps the primary-only repository: it writes and reconciles.
 	repo := counterrepo.New(db)
-	reads := counterrepo.New(db).WithReader(replica)
-	return &Deps{DB: db, Replica: replica, Redis: redis, Auth: service,
+	var reads counters.Repository = counterrepo.New(db).WithReader(replica)
+	if c.CacheEnabled {
+		reads = redisstore.NewCachedCounters(reads, redis, c.RedisNamespace, c.CacheTTL, c.RedisTimeout)
+	}
+	d := &Deps{DB: db, Replica: replica, Redis: redis, Auth: service,
 		Counters: counters.New(reads, views, c.PostgresTimeout, c.RedisTimeout),
-		Worker:   &worker.Worker{DB: db, Store: views, Repo: repo, FlushInterval: c.FlushInterval, ReconcileInterval: c.ReconcileInterval, Budget: c.WorkerBudget, PostgresTimeout: c.PostgresTimeout, RedisTimeout: c.RedisTimeout}}, nil
+		Worker:   &worker.Worker{DB: db, Store: views, Repo: repo, FlushInterval: c.FlushInterval, ReconcileInterval: c.ReconcileInterval, Budget: c.WorkerBudget, PostgresTimeout: c.PostgresTimeout, RedisTimeout: c.RedisTimeout},
+		Consumer: &consumer.Consumer{Repo: repo, Topic: c.KafkaTopic, BatchSize: 1000, BatchWait: c.ConsumerBatchWait, PostgresTimeout: c.PostgresTimeout}}
+	if c.ViewPipeline == "kafka" {
+		d.Producer = kafka.NewProducer(c.KafkaBrokers, c.KafkaTopic)
+		b := breaker.New(5, c.BreakerCooldown)
+		b.OnChange = func(from, to breaker.State) {
+			slog.Warn("kafka circuit breaker", "from", from.String(), "to", to.String())
+			if to == breaker.Open {
+				metrics.BreakerOpened.Add(1)
+			}
+		}
+		d.Counters.WithKafka(views, d.Producer, b, c.KafkaTimeout)
+	}
+	return d, nil
 }
 
 func (d *Deps) Close() {
+	if d.Producer != nil {
+		_ = d.Producer.Close()
+	}
 	_ = d.Redis.Close()
 	_ = d.DB.Close()
 	if d.Replica != nil {

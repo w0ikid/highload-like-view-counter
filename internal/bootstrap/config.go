@@ -17,6 +17,10 @@ type Config struct {
 	AccessTTL, RefreshTTL, ResetTTL, AuthTimeout, SMTPTimeout      time.Duration
 	HTTPAddr, PostgresDSN, PostgresReplicaDSN, RedisAddr           string
 	RequestTimeout, PostgresTimeout, RedisTimeout, ShutdownTimeout time.Duration
+	// SIS4: cache, Kafka pipeline and breaker.
+	CacheEnabled                                               bool
+	ViewPipeline, KafkaBrokers, KafkaTopic, KafkaGroup         string
+	CacheTTL, KafkaTimeout, BreakerCooldown, ConsumerBatchWait time.Duration
 }
 
 func NewConfig() (Config, error) {
@@ -65,6 +69,10 @@ func NewConfig() (Config, error) {
 		{"POSTGRES_TIMEOUT", "500ms", &c.PostgresTimeout},
 		{"REDIS_TIMEOUT", "100ms", &c.RedisTimeout},
 		{"SHUTDOWN_TIMEOUT", "10s", &c.ShutdownTimeout},
+		{"CACHE_TTL", "1s", &c.CacheTTL},
+		{"KAFKA_TIMEOUT", "200ms", &c.KafkaTimeout},
+		{"BREAKER_COOLDOWN", "5s", &c.BreakerCooldown},
+		{"CONSUMER_BATCH_WAIT", "200ms", &c.ConsumerBatchWait},
 	} {
 		d, err := time.ParseDuration(env(item.name, item.fallback))
 		if err != nil || d <= 0 {
@@ -72,6 +80,14 @@ func NewConfig() (Config, error) {
 		}
 		*item.dest = d
 	}
+	c.CacheEnabled = env("CACHE_ENABLED", "true") == "true"
+	c.ViewPipeline = env("VIEW_PIPELINE", "redis")
+	if c.ViewPipeline != "redis" && c.ViewPipeline != "kafka" {
+		return c, fmt.Errorf("VIEW_PIPELINE must be redis or kafka")
+	}
+	c.KafkaBrokers = env("KAFKA_BROKERS", "localhost:9092")
+	c.KafkaTopic = env("KAFKA_TOPIC", "view-events")
+	c.KafkaGroup = env("KAFKA_GROUP", "counters-consumer")
 	if c.PostgresDSN == "" {
 		return c, fmt.Errorf("POSTGRES_DSN is required")
 	}

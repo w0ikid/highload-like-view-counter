@@ -38,3 +38,10 @@ type FlushLog struct {
 	BatchID   string    `db:"batch_id"`
 	AppliedAt time.Time `db:"applied_at"`
 }
+
+// StreamView is one accepted view read from a Kafka partition.
+type StreamView struct {
+	Partition int
+	Offset    int64
+	PostID    int64
+}

@@ -1,0 +1,43 @@
+# Schema migration, seed and topic creation run once before the app.
+apiVersion: batch/v1
+kind: Job
+metadata: {name: migrate, namespace: counters}
+spec:
+  backoffLimit: 10
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          image: highload-counters:sis4
+          imagePullPolicy: Never
+          command: ["/app/migrate", "up"]
+          envFrom: [{secretRef: {name: counters-secret}}]
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: kafka-topic, namespace: counters}
+spec:
+  backoffLimit: 10
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: topic
+          image: apache/kafka:3.9.1
+          command: ["/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "kafka:9092", "--create", "--if-not-exists", "--topic", "view-events", "--partitions", "6", "--replication-factor", "1"]
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: seed, namespace: counters}
+spec:
+  backoffLimit: 20
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: seed
+          image: highload-counters:sis4
+          imagePullPolicy: Never
+          command: ["/app/seed", "-posts", "10000"]
+          envFrom: [{secretRef: {name: counters-secret}}]
